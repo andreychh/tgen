@@ -1,17 +1,18 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
-// Package corrected applies tgen's own type corrections on top of the
-// resolved specification: it introduces union and alias definitions the
-// documentation does not name, and redirects matching field or method types
-// to them.
+// Package corrected applies tgen's own type corrections on top of the resolved
+// specification: it introduces union and alias definitions the documentation
+// does not name, and redirects matching field or method types to them.
 //
 // A definition tgen introduces has no place on the page, so it stands after
 // every definition the page provides, in the order the rules run. Positions
 // downstream of this stage therefore no longer index the page's headings.
 //
-// Every definition carries from here whether tgen introduced it. This is the
-// last stage that can tell: downstream, a reference tgen chose is
+// Every definition carries from here whether tgen introduced it. This is
+// the last stage that can tell: downstream, a reference tgen chose is
 // indistinguishable from one the page provides.
 package corrected
 
@@ -36,8 +37,8 @@ type Aliases = pipeline.Table[model.Reference, Alias]
 
 // Specification is the database after tgen's own corrections are applied on
 // top of the resolved stage: rules may introduce union or alias definitions
-// the documentation does not name, and redirect matching field or method
-// types to them.
+// the documentation does not name, and redirect matching field or method types
+// to them.
 type Specification struct {
 	Definitions    Definitions
 	Methods        resolved.Methods
@@ -48,12 +49,12 @@ type Specification struct {
 	Release        parsed.Release
 }
 
-// Rule is a single tgen-introduced correction: given a specification, it
-// returns the specification with its own definition introduced and any
+// Rule is a single tgen-introduced correction: given a specification,
+// it returns the specification with its own definition introduced and any
 // matching field or method type redirected to it.
 type Rule interface {
-	// Apply returns spec with this rule's correction applied. It fails when spec
-	// already contains a definition the rule means to introduce.
+	// Apply returns spec with this rule's correction applied. It fails when
+	// spec already contains a definition the rule means to introduce.
 	Apply(spec Specification) (Specification, error)
 }
 

@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package corrected
 
@@ -23,8 +25,8 @@ const (
 )
 
 // ReplyMarkup is a [Rule] that introduces the ReplyMarkup union — the four
-// kinds of reply markup a message may carry — and redirects every field
-// typed as their union to it.
+// kinds of reply markup a message may carry — and redirects every field typed
+// as their union to it.
 type ReplyMarkup struct{}
 
 // Apply implements [Rule]. It fails when replymarkup already names something
@@ -90,8 +92,8 @@ func (r ReplyMarkup) variants(base parsed.Variants) (parsed.Variants, error) {
 }
 
 // replyMarkupMapping is a [pipeline.Mapping] that redirects a field typed as
-// the four-variant reply markup union to ReplyMarkup; every other field
-// rides through unchanged.
+// the four-variant reply markup union to ReplyMarkup; every other field rides
+// through unchanged.
 type replyMarkupMapping struct{}
 
 // Apply implements [pipeline.Mapping]. It never fails.

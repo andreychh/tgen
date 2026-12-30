@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package pipeline
 
@@ -71,8 +73,8 @@ func NewFilteredTable[K comparable, R Record](
 	return FilteredTable[K, R]{source: source, filter: filter}
 }
 
-// Apply returns the restriction of source to the records filter keeps, one
-// per kept record under its original key.
+// Apply returns the restriction of source to the records filter keeps, one per
+// kept record under its original key.
 func (t FilteredTable[K, R]) Apply() Table[K, R] {
 	out := NewMapTableWithCapacity[K, R](t.source.Count())
 	for key, record := range t.source.All() {

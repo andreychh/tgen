@@ -1,11 +1,14 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package golang
 
-// Payload represents the request slot of a generated method: the concrete type
-// its payload method returns, and the template that renders that method's body.
-// The variants are exclusive — a method assembles its request exactly one way.
+// Payload represents the request slot of a generated method: the concrete
+// type its payload method returns, and the template that renders that method's
+// body. The variants are exclusive — a method assembles its request exactly
+// one way.
 //
 //sumtype:decl
 type Payload interface {
@@ -59,9 +62,9 @@ func (JSON) Template() string {
 
 func (JSON) isPayload() {}
 
-// Form represents the request of a method reaching a file. A file cannot travel
-// inside JSON, so every file the parameters reach is collected into a part of
-// its own and the body is rewritten to point at those parts.
+// Form represents the request of a method reaching a file. A file cannot
+// travel inside JSON, so every file the parameters reach is collected into a
+// part of its own and the body is rewritten to point at those parts.
 type Form struct {
 	files []Placed
 }

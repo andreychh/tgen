@@ -1,7 +1,9 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
-package parsed
+package parsed //nolint:dupl // Keep each section's parsing rules together.
 
 import (
 	"fmt"
@@ -28,8 +30,8 @@ func NewUnionSection(at int, h4 *goquery.Selection) UnionSection {
 
 // Record returns the union decoded from the section as a definition of union
 // kind: its reference, name, position, and description. The description is the
-// section's prose minus its variant list. It fails when the reference, name, or
-// description is malformed.
+// section's prose minus its variant list. It fails when the reference, name,
+// or description is malformed.
 func (s UnionSection) Record() (Definition, error) {
 	ref, err := NewReference(s.h4).Value()
 	if err != nil {
@@ -57,7 +59,8 @@ type UnionSections struct {
 	doc *goquery.Document
 }
 
-// NewUnionSections constructs a UnionSections over a parsed documentation page.
+// NewUnionSections constructs a UnionSections over a parsed documentation
+// page.
 func NewUnionSections(doc *goquery.Document) UnionSections {
 	return UnionSections{doc: doc}
 }

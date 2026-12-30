@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package golang
 
@@ -10,8 +12,8 @@ import (
 
 // DiscriminatedObject represents the Go declaration of an object a union tells
 // apart by a discriminator: the struct itself and the marshaller writing the
-// fixed value it is told apart by. The value is written, never declared, so no
-// variant can be built claiming to be another.
+// fixed value it is told apart by. The value is written, never declared,
+// so no variant can be built claiming to be another.
 type DiscriminatedObject struct {
 	inner ir.DiscriminatedObject
 }
@@ -43,8 +45,8 @@ func (o DiscriminatedObject) Name() string {
 	return NewName(o.inner.Name).Value()
 }
 
-// Fields returns the fields the object declares, in the order the documentation
-// listed them. The discriminating field is not among them.
+// Fields returns the fields the object declares, in the order the
+// documentation listed them. The discriminating field is not among them.
 func (o DiscriminatedObject) Fields() []Field {
 	return slices.NewMapped(o.inner.Fields, NewField)
 }
@@ -61,9 +63,9 @@ func (o DiscriminatedObject) Files() []Attached {
 	return slices.NewMapped(o.inner.Files, NewAttached)
 }
 
-// Rewrites reports whether the object has to rewrite itself into JSON because a
-// union reaching a file admits it. An object holding a file of its own rewrites
-// itself anyway; this is what obliges the ones holding none.
+// Rewrites reports whether the object has to rewrite itself into JSON because
+// a union reaching a file admits it. An object holding a file of its own
+// rewrites itself anyway; this is what obliges the ones holding none.
 func (o DiscriminatedObject) Rewrites() bool {
 	return o.inner.Rewrites
 }

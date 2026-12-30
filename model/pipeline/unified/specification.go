@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 // Package unified merges object fields and method parameters into one table of
 // uniformly shaped fields.
@@ -18,9 +20,9 @@ import (
 // key.
 type Fields = pipeline.Table[model.FieldKey, Field]
 
-// Specification is the database after object fields and method parameters are
-// merged into a single table of fields. The definition, discriminator, and
-// variant tables and the release ride through from the classified stage
+// Specification is the database after object fields and method parameters
+// are merged into a single table of fields. The definition, discriminator,
+// and variant tables and the release ride through from the classified stage
 // unchanged.
 type Specification struct {
 	Definitions    parsed.Definitions
@@ -30,8 +32,9 @@ type Specification struct {
 	Release        parsed.Release
 }
 
-// Pass is the unification stage: it rewrites a classified specification into a
-// unified one, merging object fields and method parameters into a single table.
+// Pass is the unification stage: it rewrites a classified specification into
+// a unified one, merging object fields and method parameters into a single
+// table.
 type Pass struct {
 	spec classified.Specification
 }
@@ -41,9 +44,9 @@ func NewPass(spec classified.Specification) Pass {
 	return Pass{spec: spec}
 }
 
-// Specification returns the unified specification, merging object fields and
-// method parameters into one table. It fails when any field or parameter cannot
-// be unified.
+// Specification returns the unified specification, merging object fields
+// and method parameters into one table. It fails when any field or parameter
+// cannot be unified.
 func (p Pass) Specification() (Specification, error) {
 	fields, err := pipeline.NewMappedTable(p.spec.Fields, NewFieldMapping()).Apply()
 	if err != nil {

@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package corrected
 
@@ -12,10 +14,10 @@ import (
 	"github.com/andreychh/tgen/model/prose"
 )
 
-// DefinitionTable is the definitions table a rule writes into: it places every
-// definition inserted after all the definitions it already holds, so a rule
-// states what it introduces and in which order, never a position. Its zero
-// value is not usable; construct one with [NewDefinitionTable].
+// DefinitionTable is the definitions table a rule writes into: it places
+// every definition inserted after all the definitions it already holds,
+// so a rule states what it introduces and in which order, never a position.
+// Its zero value is not usable; construct one with [NewDefinitionTable].
 type DefinitionTable struct {
 	base  Definitions
 	added pipeline.MapTable[model.Reference, Definition]
@@ -53,6 +55,7 @@ func (t DefinitionTable) Insert(
 	return nil
 }
 
+// Lookup implements [pipeline.Table.Lookup].
 func (t DefinitionTable) Lookup(ref model.Reference) (Definition, bool) {
 	if definition, exists := t.added.Lookup(ref); exists {
 		return definition, true
@@ -60,10 +63,12 @@ func (t DefinitionTable) Lookup(ref model.Reference) (Definition, bool) {
 	return t.base.Lookup(ref)
 }
 
+// Count implements [pipeline.Table.Count].
 func (t DefinitionTable) Count() int {
 	return t.base.Count() + t.added.Count()
 }
 
+// All implements [pipeline.Table.All].
 func (t DefinitionTable) All() iter.Seq2[model.Reference, Definition] {
 	return func(yield func(model.Reference, Definition) bool) {
 		for ref, definition := range t.base.All() {

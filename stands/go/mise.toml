@@ -3,17 +3,19 @@
 # yaml-language-server: $schema=https://mise.jdx.dev/schema/mise.json
 
 [tools]
-"go" = "1.23.10"
+"core:go" = "1.23.10"
 
 [env]
-GOROOT = ""
+GOTOOLCHAIN = "local"
 
 [tasks.check]
 description = "Verify the generated Go code compiles"
+enable_tools = ["core:go"]
 dir = "api"
 run = "go build ./..."
 
 [tasks.test]
 description = "Run tests for the generated Go stand"
+enable_tools = ["core:go"]
 dir = "api"
-run = "go clean -testcache && go test -race ./..."
+run = "go test -race -count=1 ./..."

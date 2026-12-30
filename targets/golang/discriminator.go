@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package golang
 
@@ -33,8 +35,8 @@ func (d Discriminator) Type() string {
 	return builtin(primitive.String)
 }
 
-// Tag returns the struct tag of the field. The field is always written, so it
-// is never omitted.
+// Tag returns the struct tag of the field. The field is always written,
+// so it is never omitted.
 func (d Discriminator) Tag() string {
 	return NewRequiredTag(d.inner.Key).Value()
 }

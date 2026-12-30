@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package ir
 
@@ -12,8 +14,8 @@ import (
 )
 
 // Reading is one definition read as the record a target renders: it joins the
-// definition with what the tables hold for it, and gives back the record of the
-// kind the definition is of.
+// definition with what the tables hold for it, and gives back the record of
+// the kind the definition is of.
 type Reading struct {
 	db         separated.Specification
 	definition corrected.Definition
@@ -26,9 +28,9 @@ func NewReading(db separated.Specification, definition corrected.Definition) Rea
 }
 
 // Value returns the definition read as the record of its kind. An object is
-// read as the variant its discriminator makes it, since a union telling it apart
-// changes what a target writes for it. It fails when the join fails, and when no
-// record stands for the kind the definition is of.
+// read as the variant its discriminator makes it, since a union telling it
+// apart changes what a target writes for it. It fails when the join fails,
+// and when no record stands for the kind the definition is of.
 func (r Reading) Value() (Definition, error) {
 	switch r.definition.Kind {
 	case model.DefinitionKindObject:
@@ -78,8 +80,8 @@ func (r Reading) object() (Object, error) {
 }
 
 // direction returns which way the definition travels. It fails when the
-// specification names no direction for it, which only a method is left without,
-// so failing here means a method was read as something it is not.
+// specification names no direction for it, which only a method is left
+// without, so failing here means a method was read as something it is not.
 func (r Reading) direction() (model.Direction, error) {
 	direction, found := r.db.Directions.Lookup(r.definition.Ref)
 	if !found {
@@ -88,8 +90,9 @@ func (r Reading) direction() (model.Direction, error) {
 	return direction, nil
 }
 
-// rewrites reports whether a union reaching a file admits the definition, which
-// obliges it to rewrite itself into JSON however little it has to hand over.
+// rewrites reports whether a union reaching a file admits the definition,
+// which obliges it to rewrite itself into JSON however little it has to hand
+// over.
 func (r Reading) rewrites() bool {
 	for key := range r.db.Variants.All() {
 		if key.Ref != r.definition.Ref {
@@ -103,8 +106,9 @@ func (r Reading) rewrites() bool {
 	return false
 }
 
-// discriminatedObject returns the definition joined with the fields it owns and
-// the fixed value it is told apart by. It fails when no union tells it apart.
+// discriminatedObject returns the definition joined with the fields it owns
+// and the fixed value it is told apart by. It fails when no union tells it
+// apart.
 func (r Reading) discriminatedObject() (DiscriminatedObject, error) {
 	discriminator, discriminated := r.db.Discriminators.Lookup(r.definition.Ref)
 	if !discriminated {
@@ -153,10 +157,10 @@ func (r Reading) discriminatedObject() (DiscriminatedObject, error) {
 	}, nil
 }
 
-// union returns the definition joined with the variants it stands for: told
-// apart by a key when one key tells every variant apart with a value of its own,
-// and told apart by nothing otherwise, since then only a target knows how. It
-// fails when a variant names no definition.
+// union returns the definition joined with the variants it stands for:
+// told apart by a key when one key tells every variant apart with a value of
+// its own, and told apart by nothing otherwise, since then only a target knows
+// how. It fails when a variant names no definition.
 func (r Reading) union() (Definition, error) {
 	mark, reaches := r.db.Files.Lookup(r.definition.Ref)
 	carrier := reaches && mark.Kind == model.FileKindCarrier
@@ -225,8 +229,8 @@ func (r Reading) method() (Method, error) {
 	}, nil
 }
 
-// alias returns the definition joined with the type it stands for. It fails when
-// it stands for nothing.
+// alias returns the definition joined with the type it stands for. It fails
+// when it stands for nothing.
 func (r Reading) alias() (Alias, error) {
 	record, found := r.db.Aliases.Lookup(r.definition.Ref)
 	if !found {

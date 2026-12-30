@@ -1,15 +1,17 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 // Package discriminator decodes the prose of a field's description into the
 // fixed discriminator value it may carry.
 //
 // [Label] is the entry point: wrap a field's description and call its Value
 // method. Decoding is driven by [Rule] implementations — [AlwaysRule] and
-// [MustBeRule] — each recognizing one structural form a discriminator value
-// takes; a choice from [grammar] takes the first of them to match. A
-// description matching neither rule is not a label, which Value reports rather
-// than treats as failure.
+// [MustBeRule] — each recognizing one structural form a discriminator
+// value takes; a choice from [grammar] takes the first of them to match.
+// A description matching neither rule is not a label, which Value reports
+// rather than treats as failure.
 package discriminator
 
 import (
@@ -29,8 +31,8 @@ func NewLabel(description prose.Phrase) Label {
 	return Label{description: description}
 }
 
-// Value returns the discriminator value decoded from the description, and
-// reports whether the description carries one.
+// Value returns the discriminator value decoded from the description,
+// and reports whether the description carries one.
 func (l Label) Value() (model.DiscriminatorValue, bool) {
 	return l.rules().Match(l.description.Inlines())
 }

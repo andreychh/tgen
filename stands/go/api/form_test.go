@@ -1,5 +1,8 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
+
 package api_test
 
 import (
@@ -30,7 +33,8 @@ type MultipartBody struct {
 	request *http.Request
 }
 
-// NewMultipartBody creates a MultipartBody over the request whose body it reads.
+// NewMultipartBody creates a MultipartBody over the request whose body it
+// reads.
 func NewMultipartBody(request *http.Request) MultipartBody {
 	return MultipartBody{request: request}
 }

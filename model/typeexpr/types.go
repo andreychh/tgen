@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 // Package typeexpr models a field type as an algebraic tree of named,
 // primitive, array, and union nodes. The type prose of the documentation maps
@@ -32,8 +34,8 @@ func NewPrimitives() Primitives {
 	}
 }
 
-// Kind returns the kind named by word, reporting whether word is a built-in type
-// word in the vocabulary.
+// Kind returns the kind named by word, reporting whether word is a built-in
+// type word in the vocabulary.
 func (p Primitives) Kind(word string) (primitive.Kind, bool) {
 	kind, ok := p.spellings[word]
 	return kind, ok

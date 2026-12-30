@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package meta
 
@@ -7,8 +9,8 @@ import "time"
 
 // Snapshot captures binary metadata and the moment of code generation.
 //
-// It is designed to be passed to templates for generating file headers. Use
-// [NewSnapshot] to create one at the start of a generation run, then call
+// It is designed to be passed to templates for generating file headers.
+// Use [NewSnapshot] to create one at the start of a generation run, then call
 // Elapsed at the end to measure the duration.
 type Snapshot struct {
 	meta Meta
@@ -20,7 +22,8 @@ func NewSnapshot(m Meta) Snapshot {
 	return NewSnapshotAt(m, time.Now())
 }
 
-// NewSnapshotAt creates a Snapshot with an explicitly provided generation time.
+// NewSnapshotAt creates a Snapshot with an explicitly provided generation
+// time.
 func NewSnapshotAt(m Meta, t time.Time) Snapshot {
 	return Snapshot{meta: m, at: t}
 }

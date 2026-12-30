@@ -1,9 +1,11 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 // Package attached marks every definition that can carry a file: the type a
-// file is sent as, and everything holding one however deep. A target reads the
-// mark to decide how a method sends its request, since a file travels as a
+// file is sent as, and everything holding one however deep. A target reads
+// the mark to decide how a method sends its request, since a file travels as a
 // multipart part while everything else travels as JSON.
 package attached
 

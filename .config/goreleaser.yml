@@ -1,21 +1,15 @@
 # SPDX-FileCopyrightText: 2026 Andrey Chernykh
 # SPDX-License-Identifier: MIT
 # yaml-language-server: $schema=https://goreleaser.com/static/schema.json
-# yamllint disable rule:empty-lines
 version: 2
-
 before:
   hooks:
     - go mod tidy
-
 gomod:
   proxy: true
-
 report_sizes: true
-
 metadata:
   mod_timestamp: '{{ .CommitTimestamp }}'
-
 builds:
   - main: .
     binary: tgen
@@ -37,9 +31,8 @@ builds:
       - -X github.com/andreychh/tgen/meta.date={{.CommitDate}}
       - -X github.com/andreychh/tgen/meta.treeState={{.IsGitDirty}}
       - -X github.com/andreychh/tgen/meta.builder=goreleaser
-
 archives:
-  - formats: [ tar.gz ]
+  - formats: [tar.gz]
     name_template: >-
       {{- .ProjectName }}_
       {{- title .Os }}_
@@ -49,40 +42,49 @@ archives:
       {{- if .Arm }}v{{ .Arm }}{{ end -}}
     format_overrides:
       - goos: windows
-        formats: [ zip ]
+        formats: [zip]
     files:
       - README.md
       - LICENSES
-
 checksum:
   name_template: 'checksums.txt'
-
 changelog:
   use: github
   format: '{{ .SHA }}: {{ .Message }}{{ if .Logins }} ({{ .Logins | englishJoin }}){{ end }}'
   filters:
     exclude:
-      - '^test'
-      - '^chore'
-      - '^refactor'
-      - '^ci'
-      - '^Merge'
+      - '^test(\([^)]+\))?:'
+      - '^chore(\([^)]+\))?:'
+      - '^refactor(\([^)]+\))?:'
+      - '^ci(\([^)]+\))?:'
+      - '^build(\([^)]+\))?:'
+      - '^style(\([^)]+\))?:'
+      - '^Merge '
+      - '^fixup! '
+      - '^squash! '
   groups:
+    - title: Breaking Changes
+      regexp: '^[a-z]+(\([^)]+\))?!:'
+      order: 10
     - title: New Features
       regexp: '^feat'
       order: 100
     - title: Bug fixes
       regexp: '^fix'
       order: 200
+    - title: Performance improvements
+      regexp: '^perf'
+      order: 300
     - title: Documentation updates
       regexp: '^docs'
       order: 400
     - title: Other work
       order: 9999
-
 release:
+  # yamllint disable rule:empty-lines
   footer: >-
 
     ---
 
     Released by [GoReleaser](https://github.com/goreleaser/goreleaser).
+  # yamllint enable rule:empty-lines

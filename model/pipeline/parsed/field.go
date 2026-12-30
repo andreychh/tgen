@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package parsed
 
@@ -39,10 +41,9 @@ func NewFieldRow(at int, tr *goquery.Selection) FieldRow {
 	return FieldRow{at: at, tr: tr}
 }
 
-// Record returns the field decoded from the row: its key, its position, and
-// the prose of its type and description. It fails when the key, type, or
-// description is malformed, and when the row describes the field with
-// nothing.
+// Record returns the field decoded from the row: its key, its position,
+// and the prose of its type and description. It fails when the key, type, or
+// description is malformed, and when the row describes the field with nothing.
 func (r FieldRow) Record() (Field, error) {
 	key, err := NewKey(r.cell(0)).Value()
 	if err != nil {

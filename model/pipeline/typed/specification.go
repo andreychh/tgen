@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 // Package typed resolves the prose of each field's type column into a type
 // expression.
@@ -18,9 +20,9 @@ import (
 // Fields is the table of typed fields, keyed by owner reference and field key.
 type Fields = pipeline.Table[model.FieldKey, Field]
 
-// Specification is the database after every field's type prose is resolved into
-// a type expression. The definition, discriminator, and variant tables and the
-// release ride through from the unified stage unchanged.
+// Specification is the database after every field's type prose is resolved
+// into a type expression. The definition, discriminator, and variant tables
+// and the release ride through from the unified stage unchanged.
 type Specification struct {
 	Definitions    parsed.Definitions
 	Fields         Fields

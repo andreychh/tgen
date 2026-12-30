@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package prose
 
@@ -45,9 +47,9 @@ func (t Text) HasPrefix(prefix string) bool {
 	return strings.HasPrefix(t.content, prefix)
 }
 
-// TrimPrefix returns the run with prefix removed from the front of its content,
-// keeping its style. The run is returned unchanged when its content lacks the
-// prefix.
+// TrimPrefix returns the run with prefix removed from the front of its
+// content, keeping its style. The run is returned unchanged when its content
+// lacks the prefix.
 func (t Text) TrimPrefix(prefix string) Text {
 	return Text{content: strings.TrimPrefix(t.content, prefix), style: t.style}
 }
@@ -88,17 +90,21 @@ func (l Link) Href() string {
 }
 
 // Telegram Bot API 10.1 uses three href forms across the documentation prose:
-//   - "#section"  — an anchor into the same page; the only form inside type cells
-//   - "https://…" — an absolute URL to an external resource (descriptions only)
-//   - "/path"     — a path relative to the documentation site root (descriptions only)
+//   - "#section" — an anchor into the same page; the only form inside type
+//     cells
+//   - "https://…" — an absolute URL to an external resource (descriptions
+//     only)
+//   - "/path" — a path relative to the documentation site root (descriptions
+//     only)
 //
-// Only the anchor form denotes a documented type, so that is the one distinction
-// Anchor draws; the others may earn their own modeling once descriptions are
-// rendered into absolute links.
+// Only the anchor form denotes a documented type, so that is the one
+// distinction Anchor draws; the others may earn their own modeling once
+// descriptions are rendered into absolute links.
 
-// Anchor returns the fragment the link targets and reports whether the link is
-// an anchor — an in-page reference of the form "#section". The fragment is
-// returned without its leading "#", and is empty when the link is not an anchor.
+// Anchor returns the fragment the link targets and reports whether the link
+// is an anchor — an in-page reference of the form "#section". The fragment
+// is returned without its leading "#", and is empty when the link is not an
+// anchor.
 func (l Link) Anchor() (string, bool) {
 	if !strings.HasPrefix(l.href, "#") {
 		return "", false
@@ -106,7 +112,8 @@ func (l Link) Anchor() (string, bool) {
 	return strings.TrimPrefix(l.href, "#"), true
 }
 
-// Equals reports whether other is a Link with the same content, style, and href.
+// Equals reports whether other is a Link with the same content, style,
+// and href.
 func (l Link) Equals(other Inline) bool {
 	o, ok := other.(Link)
 	return ok && l.content == o.content && l.style == o.style && l.href == o.href

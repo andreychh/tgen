@@ -1,25 +1,28 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package python
 
 import (
 	"strings"
 
-	"github.com/andreychh/tgen/model/prose"
 	"github.com/mitchellh/go-wordwrap"
+
+	"github.com/andreychh/tgen/model/prose"
 )
 
-// width is the room a line of flowing text has, indentation counted in. It is
-// the limit PEP 8 puts on a docstring, which is narrower than the one it puts
-// on code.
+// width is the room a line of flowing text has, indentation counted in.
+// It is the limit PEP 8 puts on a docstring, which is narrower than the one it
+// puts on code.
 const width = 72
 
 // quotes opens and closes a docstring.
 const quotes = `"""`
 
-// Docstring represents a prose passage rendered as a Python docstring: a
-// paragraph per block, a list as one dashed line per item, and the whole
+// Docstring represents a prose passage rendered as a Python docstring:
+// a paragraph per block, a list as one dashed line per item, and the whole
 // enclosed in triple quotes. The first line carries no indentation, since
 // whatever declares the documented name has already written it.
 type Docstring struct {
@@ -27,7 +30,8 @@ type Docstring struct {
 	indent  int
 }
 
-// NewDocstring creates a Docstring rendering a passage at an indentation depth.
+// NewDocstring creates a Docstring rendering a passage at an indentation
+// depth.
 func NewDocstring(passage prose.Passage, indent int) Docstring {
 	return Docstring{passage: passage, indent: indent}
 }
@@ -43,16 +47,16 @@ func NewStatementDocstring(passage prose.Passage) Docstring {
 	return NewDocstring(passage, 0)
 }
 
-// NewFieldDocstring creates a Docstring for a name declared inside a class. A
-// field is described by a table cell, which holds inline prose only, so its one
-// phrase becomes the single paragraph of a passage.
+// NewFieldDocstring creates a Docstring for a name declared inside a class.
+// A field is described by a table cell, which holds inline prose only,
+// so its one phrase becomes the single paragraph of a passage.
 func NewFieldDocstring(phrase prose.Phrase) Docstring {
 	return NewDocstring(prose.NewPassage(prose.NewParagraph(phrase.Inlines()...)), 4)
 }
 
-// Value returns the docstring, empty when the passage writes no prose. A block
-// that writes nothing takes no line and earns no blank line beside it, so an
-// empty paragraph leaves no trace rather than an empty docstring.
+// Value returns the docstring, empty when the passage writes no prose.
+// A block that writes nothing takes no line and earns no blank line beside it,
+// so an empty paragraph leaves no trace rather than an empty docstring.
 func (d Docstring) Value() string {
 	lines := make([]string, 0)
 	for _, block := range d.passage.Blocks() {
@@ -92,10 +96,10 @@ func (d Docstring) list(list prose.List) []string {
 	return lines
 }
 
-// quote returns the lines enclosed in triple quotes, every line after the first
-// indented to the depth the declaration sits at. One line closes on the line it
-// opened, unless the prose ends in a quote of its own, which would close the
-// docstring with a run of four.
+// quote returns the lines enclosed in triple quotes, every line after the
+// first indented to the depth the declaration sits at. One line closes on the
+// line it opened, unless the prose ends in a quote of its own, which would
+// close the docstring with a run of four.
 func (d Docstring) quote(lines []string) string {
 	if len(lines) == 0 {
 		return ""
@@ -131,8 +135,8 @@ func join(inlines []prose.Inline) string {
 }
 
 // fold returns content folded to the given width, opening with first and
-// continuing with rest. A forced line break in the content starts a new line of
-// its own. Content with nothing to read folds to no lines at all.
+// continuing with rest. A forced line break in the content starts a new line
+// of its own. Content with nothing to read folds to no lines at all.
 func fold(content string, width int, first, rest string) []string {
 	if strings.TrimSpace(content) == "" {
 		return nil

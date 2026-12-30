@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package output
 
@@ -23,9 +25,9 @@ func NewMold(fs embed.FS, funcs template.FuncMap) Mold {
 	return Mold{fs: fs, funcs: funcs}
 }
 
-// Template parses all templates in the embedded filesystem and returns a
-// configured [template.Template]. Beside the configured function map, the
-// returned template exposes three functions: render, which executes the
+// Template parses all templates in the embedded filesystem and returns
+// a configured [template.Template]. Beside the configured function map,
+// the returned template exposes three functions: render, which executes the
 // template named by its first argument against its second and yields the
 // rendered text; override, which names the template rendering one definition —
 // the block written by hand for the reference it takes when the templates hold
@@ -34,11 +36,12 @@ func NewMold(fs embed.FS, funcs template.FuncMap) Mold {
 func (m Mold) Template() (*template.Template, error) {
 	tmpl := template.New("").Option("missingkey=error").Funcs(m.funcs)
 	return tmpl.Funcs(template.FuncMap{
-		// assert states what a block written by hand takes for granted, and fails the
-		// rendering with the given message when the specification stops granting it. A
-		// block cannot be generated, so a requirement it does not already answer cannot
-		// be answered by leaving something out — only by a person reading the block
-		// again, which is what a stopped generation is for.
+		// assert states what a block written by hand takes for granted, and
+		// fails the rendering with the given message when the specification
+		// stops granting it. A block cannot be generated, so a requirement it
+		// does not already answer cannot be answered by leaving something out
+		// — only by a person reading the block again, which is what a stopped
+		// generation is for.
 		"assert": func(holds bool, message string) (string, error) {
 			if !holds {
 				return "", errors.New(message)
@@ -53,11 +56,12 @@ func (m Mold) Template() (*template.Template, error) {
 			}
 			return b.String(), nil
 		},
-		// "manual_" prefixes the name of a template written by hand for one definition,
-		// holding such names in a namespace of their own. A definition is addressed by
-		// a reference the documentation gives it, a shape by a name a target chooses;
-		// the prefix keeps a target from ever choosing a name a reference already
-		// answers to, which would take a declaration over without saying so anywhere.
+		// "manual_" prefixes the name of a template written by hand for
+		// one definition, holding such names in a namespace of their own.
+		// A definition is addressed by a reference the documentation gives it,
+		// a shape by a name a target chooses; the prefix keeps a target from
+		// ever choosing a name a reference already answers to, which would
+		// take a declaration over without saying so anywhere.
 		"override": func(ref, shape string) string {
 			name := "manual_" + ref
 			if tmpl.Lookup(name) == nil {

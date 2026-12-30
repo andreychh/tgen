@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package cli
 
@@ -9,18 +11,19 @@ import (
 	"time"
 
 	"github.com/PuerkitoBio/goquery"
+	"github.com/spf13/cobra"
+
 	"github.com/andreychh/tgen/meta"
 	ir "github.com/andreychh/tgen/model/ir/v2"
 	"github.com/andreychh/tgen/output"
 	"github.com/andreychh/tgen/source"
 	"github.com/andreychh/tgen/targets"
 	"github.com/andreychh/tgen/targets/golang"
-	"github.com/spf13/cobra"
 )
 
-// NewGoCommand returns the "go" subcommand.
-//
-// TODO #43: Add an option to specify the Go package name.
+// NewGoCommand returns the "go" subcommand. The generated package is always
+// named api, regardless of the output directory. Issue #43 tracks support for
+// a custom package name.
 func NewGoCommand(m meta.Meta) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "go",

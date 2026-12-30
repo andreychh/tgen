@@ -1,0 +1,129 @@
+# SPDX-FileCopyrightText: 2026 Andrey Chernykh
+# SPDX-License-Identifier: MIT
+# about config: https://github.com/DavidAnson/markdownlint/main/markdownlint-cli2-yaml-example/.markdownlint-cli2.yaml
+# about rules: https://github.com/DavidAnson/markdownlint/main/doc/Rules.md
+gitignore: true
+showFound: true
+config:
+  heading-increment:  # MD001
+  #   front_matter_title:
+  heading-style:  # MD003
+    style: atx
+  ul-style:  # MD004
+    style: asterisk
+  list-indent:  # MD005
+  ul-indent:  # MD007
+    indent: 4
+    start_indented: false
+    # start_indent:
+  no-trailing-spaces:  # MD009
+    br_spaces: 0
+    code_blocks: false
+    list_item_empty_lines: false
+    strict: true
+  no-hard-tabs:  # MD010
+    spaces_per_tab: 1
+    code_blocks: false
+    # ignore_code_languages:
+  no-reversed-links:  # MD011
+  no-multiple-blanks:  # MD012
+    maximum: 1
+  line-length:  # MD013
+    line_length: -1
+    headings: false
+    # heading_line_length:
+    code_blocks: false
+    # code_block_line_length:
+    tables: false
+    # strict:
+    # stern:
+  # commands-show-output:  # MD014
+  no-missing-space-atx:  # MD018
+  no-multiple-space-atx:  # MD019
+  # no-missing-space-closed-atx:  # MD020
+  # no-multiple-space-closed-atx:  # MD021
+  blanks-around-headings:  # MD022
+    include_front_matter: false
+    lines_above: 1
+    lines_below: 1
+  heading-start-left:  # MD023
+  no-duplicate-heading:  # MD024
+    siblings_only: true
+  single-title:  # MD025
+    # front_matter_title:
+    level: 1
+  no-trailing-punctuation:  # MD026
+  #   punctuation:
+  no-multiple-space-blockquote:  # MD027
+    list_items: true
+  no-blanks-blockquote:  # MD028
+  ol-prefix:  # MD029
+    style: ordered
+  list-marker-space:  # MD030
+    ul_single: 1
+    ol_single: 1
+    ul_multi: 1
+    ol_multi: 1
+  blanks-around-fences:  # MD031
+    list_items: true
+  blanks-around-lists:  # MD032
+  no-inline-html:  # MD033
+    allowed_elements: []
+    table_allowed_elements: ['br']
+  # no-bare-urls:  # MD034
+  hr-style:  # MD035
+    style: "---"
+  # no-emphasis-as-heading:  # MD036
+  #   punctuation:
+  no-space-in-emphasis:  # MD037
+  no-space-in-code:  # MD038
+  no-space-in-links:  # MD039
+  fenced-code-language:  # MD040
+    language_only: true
+    allowed_languages: []
+  first-line-heading:  # MD041
+    allow_preamble: false
+    # front_matter_title:
+    level: 1
+  no-empty-links:  # MD042
+  # required-headings:  # MD043
+  #   headings:
+  #   match_case:
+  # proper-names:  # MD044
+  #   names:
+  #   code_blocks:
+  #   html_elements:
+  no-alt-text:  # MD045
+  code-block-style:  # MD046
+    style: fenced
+  single-trailing-newline:  # MD047
+  code-fence-style:  # MD048
+    style: backtick
+  emphasis-style:  # MD049
+    style: asterisk
+  strong-style:  # MD050
+    style: asterisk
+  link-fragments:  # MD051
+    ignore_case: false
+    # ignored_pattern:
+  reference-links-images:  # MD052
+    shortcut_syntax: true
+    ignored_labels: ['x', '!note', '!tip', '!important', '!warning', '!caution']
+  link-image-reference-definitions:  # MD053
+  #   ignored_definitions:
+  link-image-style:  # MD054
+    autolink: false
+    inline: true
+    full: true
+    collapsed: false
+    shortcut: true
+    url_inline: true
+  table-pipe-style:  # MD055
+    style: leading_and_trailing
+  table-column-count:  # MD056
+  blanks-around-tables:  # MD058
+  # descriptive-link-text:  # MD059
+  #   prohibited_texts:
+  table-column-style:  # MD060
+    style: aligned
+    aligned_delimiter: true

@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 // Package resolved decodes the return type of each method from its description
 // prose into a type expression.
@@ -34,7 +36,8 @@ type Specification struct {
 }
 
 // Pass is the resolution stage: it rewrites a typed specification into a
-// resolved one, decoding every method's return type from its description prose.
+// resolved one, decoding every method's return type from its description
+// prose.
 type Pass struct {
 	spec typed.Specification
 }
@@ -44,8 +47,8 @@ func NewPass(spec typed.Specification) Pass {
 	return Pass{spec: spec}
 }
 
-// Specification returns the resolved specification, decoding the return type of
-// every definition of method kind from its description prose into a type
+// Specification returns the resolved specification, decoding the return type
+// of every definition of method kind from its description prose into a type
 // expression. It fails when any method's return type prose cannot be decoded.
 func (p Pass) Specification() (Specification, error) {
 	definitions := pipeline.NewFilteredTable(

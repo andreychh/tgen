@@ -1,21 +1,24 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package golang
 
 import (
 	"strings"
 
-	"github.com/andreychh/tgen/model/prose"
 	"github.com/mitchellh/go-wordwrap"
+
+	"github.com/andreychh/tgen/model/prose"
 )
 
 // width is the room left for doc text once the comment marker is written.
 const width = 77
 
 // Godoc represents a prose passage rendered as a Go doc comment: a paragraph
-// per block, lists in the bullet form gofmt reflows, and one comment marker per
-// line. The first line carries no indentation, since whatever declares the
+// per block, lists in the bullet form gofmt reflows, and one comment marker
+// per line. The first line carries no indentation, since whatever declares the
 // commented name has already written it.
 type Godoc struct {
 	passage prose.Passage
@@ -39,8 +42,8 @@ func NewFieldGodoc(phrase prose.Phrase) Godoc {
 	return NewGodoc(prose.NewPassage(prose.NewParagraph(phrase.Inlines()...)), 1)
 }
 
-// Value returns the doc comment, empty when the passage writes no prose. A
-// block that writes nothing takes no line and earns no blank line beside it,
+// Value returns the doc comment, empty when the passage writes no prose.
+// A block that writes nothing takes no line and earns no blank line beside it,
 // so an empty paragraph leaves no trace rather than an empty comment.
 func (d Godoc) Value() string {
 	lines := make([]string, 0)
@@ -120,8 +123,8 @@ func text(inlines []prose.Inline) string {
 }
 
 // wrap returns content folded to the given width, opening with first and
-// continuing with rest. A forced line break in the content starts a new line of
-// its own. Content with nothing to read folds to no lines at all.
+// continuing with rest. A forced line break in the content starts a new line
+// of its own. Content with nothing to read folds to no lines at all.
 func wrap(content string, width int, first, rest string) []string {
 	if strings.TrimSpace(content) == "" {
 		return nil

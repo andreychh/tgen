@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package python
 
@@ -11,10 +13,10 @@ import (
 	"github.com/andreychh/tgen/model/typebound"
 )
 
-// none is how Python writes the absence of a value, which one word covers three
-// places: the annotation an optional field admits beside its own type, the value
-// such a field defaults to, and the answer a method reporting success alone
-// gives back.
+// none is how Python writes the absence of a value, which one word covers
+// three places: the annotation an optional field admits beside its own type,
+// the value such a field defaults to, and the answer a method reporting
+// success alone gives back.
 const none = "None"
 
 // Annotation represents a Python type annotation rendered from a resolved type
@@ -24,7 +26,8 @@ type Annotation struct {
 	opt model.Optionality
 }
 
-// NewAnnotation creates an Annotation from a resolved type and its optionality.
+// NewAnnotation creates an Annotation from a resolved type and its
+// optionality.
 func NewAnnotation(typ typebound.Type, opt model.Optionality) Annotation {
 	return Annotation{typ: typ, opt: opt}
 }
@@ -38,8 +41,8 @@ func NewRequiredAnnotation(typ typebound.Type) Annotation {
 // Value returns the annotation: the name of the atom, enclosed in one list per
 // dimension, admitting None where whatever carries it is optional. An optional
 // list and an optional single value are annotated alike, since None is a value
-// the annotation admits rather than a way of holding one — which is what spares
-// Python the pointer the Go target reaches for here.
+// the annotation admits rather than a way of holding one — which is what
+// spares Python the pointer the Go target reaches for here.
 func (a Annotation) Value() string {
 	out := a.name()
 	for range a.typ.Dimensionality() {

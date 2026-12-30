@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package python
 
@@ -14,11 +16,12 @@ import (
 // value tells apart from the others its union stands for.
 //
 // The Go target writes that value into the JSON as it marshals, because a Go
-// struct cannot declare a field that holds one constant. A Python field can, so
-// the value is declared rather than written, and the declaration answers for
-// both directions at once: pydantic reads the field to pick the variant on the
-// way in, and dumps it on the way out. Declaring it is also the only way — a
-// discriminated union refuses to build over a variant that leaves the key off.
+// struct cannot declare a field that holds one constant. A Python field can,
+// so the value is declared rather than written, and the declaration answers
+// for both directions at once: pydantic reads the field to pick the variant on
+// the way in, and dumps it on the way out. Declaring it is also the only way
+// — a discriminated union refuses to build over a variant that leaves the key
+// off.
 type DiscriminatedObject struct {
 	inner ir.DiscriminatedObject
 }
@@ -29,8 +32,8 @@ func NewDiscriminatedObject(o ir.DiscriminatedObject) DiscriminatedObject {
 	return DiscriminatedObject{inner: o}
 }
 
-// Doc returns the docstring of the declaration, closed by a link to the section
-// the object was read from where the page gave it one.
+// Doc returns the docstring of the declaration, closed by a link to the
+// section the object was read from where the page gave it one.
 func (o DiscriminatedObject) Doc() string {
 	doc := NewDefinitionDoc(o.inner.Ref, o.inner.Description, o.inner.Introduced)
 	return NewClassDocstring(doc.Passage()).Value()
@@ -57,8 +60,8 @@ func (o DiscriminatedObject) Discriminator() Discriminator {
 	return NewDiscriminator(o.inner.Discriminator)
 }
 
-// Fields returns the fields the object declares beside the discriminator, the
-// required ones before the optional, as the pipeline's exit ordered them.
+// Fields returns the fields the object declares beside the discriminator,
+// the required ones before the optional, as the pipeline's exit ordered them.
 func (o DiscriminatedObject) Fields() []Field {
 	return slices.NewMapped(o.inner.Fields, NewField)
 }
@@ -76,15 +79,15 @@ func (o DiscriminatedObject) Rewrites() bool {
 	return o.inner.Rewrites
 }
 
-// Direction returns which way the object travels, which is what decides whether
-// the key a field is aliased by is the name a response is read by.
+// Direction returns which way the object travels, which is what decides
+// whether the key a field is aliased by is the name a response is read by.
 func (o DiscriminatedObject) Direction() Direction {
 	return NewDirection(o.inner.Direction)
 }
 
-// Aliased reports whether any field of the object is read from a key its name
-// stopped spelling. Such a class reads that key and nothing else, which holds
-// only while the object travels inbound alone — hence the assertion the
+// Aliased reports whether any field of the object is read from a key its
+// name stopped spelling. Such a class reads that key and nothing else, which
+// holds only while the object travels inbound alone — hence the assertion the
 // template pins on it.
 func (o DiscriminatedObject) Aliased() bool {
 	for _, field := range o.Fields() {

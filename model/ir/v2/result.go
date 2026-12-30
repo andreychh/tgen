@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package ir
 
@@ -7,10 +9,10 @@ import (
 	"github.com/andreychh/tgen/model/typebound"
 )
 
-// Result represents what a method returns, with the type it carries bound to
-// the definition it names. The split between signalling and carrying is decided
-// in the pipeline; only the type is joined here. The concrete variants are
-// [Confirmation] and [Value].
+// Result represents what a method returns, with the type it carries bound
+// to the definition it names. The split between signalling and carrying is
+// decided in the pipeline; only the type is joined here. The concrete variants
+// are [Confirmation] and [Value].
 //
 //sumtype:decl
 type Result interface {

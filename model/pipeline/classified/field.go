@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package classified
 
@@ -25,10 +27,9 @@ func NewFieldFilter(discriminators Discriminators) FieldFilter {
 	return FieldFilter{discriminators: discriminators}
 }
 
-// Apply implements [pipeline.Filter]. It reports whether field belongs in
-// the filtered result: false when its owner already carries a discriminator
-// under field's own key.
-func (f FieldFilter) Apply(key model.FieldKey, field Field) bool {
+// Apply implements [pipeline.Filter]. It excludes the field identified by key
+// when it serves as its owner's discriminator.
+func (f FieldFilter) Apply(key model.FieldKey, _ Field) bool {
 	record, exists := f.discriminators.Lookup(key.Owner)
 	return !exists || record.Key != key.Key
 }

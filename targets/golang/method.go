@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package golang
 
@@ -59,9 +61,9 @@ func (m Method) Return() Return {
 	return NewResult(m.inner.Result).Return()
 }
 
-// Payload returns the request slot of the method: nothing to send when it takes
-// no parameter, a multipart body when a parameter reaches a file, and plain
-// JSON otherwise.
+// Payload returns the request slot of the method: nothing to send when it
+// takes no parameter, a multipart body when a parameter reaches a file,
+// and plain JSON otherwise.
 func (m Method) Payload() Payload {
 	if len(m.inner.Params) == 0 {
 		return NewEmpty()

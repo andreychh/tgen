@@ -1,5 +1,8 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
+
 package api_test
 
 import (
@@ -11,9 +14,10 @@ import (
 )
 
 // CapturingConnection implements [api.Connection] by materializing a payload
-// into the request it would have been sent as, and keeping that request instead
-// of sending it. It reports no failure and leaves the response untouched, so a
-// call through it observes nothing but what it asked to be sent.
+// into the request it would have been sent as, and keeping that request
+// instead of sending it. It reports no failure and leaves the response
+// untouched, so a call through it observes nothing but what it asked to be
+// sent.
 type CapturingConnection struct {
 	request *http.Request
 }
@@ -23,8 +27,8 @@ func NewCapturingConnection() *CapturingConnection {
 	return &CapturingConnection{request: nil}
 }
 
-// Do materializes payload into a request and keeps it. It returns an error when
-// the payload cannot become one.
+// Do materializes payload into a request and keeps it. It returns an error
+// when the payload cannot become one.
 func (c *CapturingConnection) Do(ctx context.Context, _ api.Method, payload api.Payload, _ any) error {
 	req, err := payload.Request(ctx, http.MethodPost, "http://capture")
 	if err != nil {

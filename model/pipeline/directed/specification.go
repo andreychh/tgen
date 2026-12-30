@@ -1,10 +1,13 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 // Package directed decides which way every definition but a method travels:
-// into a request, out of a response, or both. A target reads the direction to
-// leave out an encoder or a decoder nothing could call, a definition no request
-// carries never being written and one no response carries never being read.
+// into a request, out of a response, or both. A target reads the direction
+// to leave out an encoder or a decoder nothing could call, a definition no
+// request carries never being written and one no response carries never being
+// read.
 package directed
 
 import (
@@ -42,9 +45,9 @@ type Specification struct {
 
 // Pass is the directing stage: it rewrites an attached specification into a
 // directed one, spreading the way of travel from what a transport touches on
-// its own to everything the specification reaches from there. It reads the flat
-// types a field, a return, and an alias were reduced to, and nothing a later
-// stage decides, so it stands here.
+// its own to everything the specification reaches from there. It reads the
+// flat types a field, a return, and an alias were reduced to, and nothing a
+// later stage decides, so it stands here.
 type Pass struct {
 	spec attached.Specification
 }
@@ -56,8 +59,8 @@ func NewPass(spec attached.Specification) Pass {
 
 // Specification returns the directed specification, telling every definition
 // but a method which way it travels. It fails when nothing reaches a
-// definition, which leaves it neither written nor read and so declared for
-// no reason at all.
+// definition, which leaves it neither written nor read and so declared for no
+// reason at all.
 func (p Pass) Specification() (Specification, error) {
 	directions, err := p.directions(NewSpread(
 		NewSeeding(p.spec.Methods, p.spec.Fields).Value(),
@@ -82,8 +85,8 @@ func (p Pass) Specification() (Specification, error) {
 }
 
 // directions returns the way of travel of every definition the spread settled
-// on, leaving out the methods. It fails when a definition that is no method was
-// reached by nothing.
+// on, leaving out the methods. It fails when a definition that is no method
+// was reached by nothing.
 func (p Pass) directions(reaches Reaches) (Directions, error) {
 	out := pipeline.NewMapTableWithCapacity[model.Reference, model.Direction](
 		p.spec.Definitions.Count(),

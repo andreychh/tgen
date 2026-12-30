@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package python
 
@@ -9,10 +11,10 @@ import (
 
 // keywords holds every word Python reserves, which is what a field key may not
 // be spelled as. It holds the reserved words alone: a soft keyword — match,
-// case, type, _ — is a name the grammar reads as a keyword only where a keyword
-// can stand, and remains a legal field name everywhere else. Spelling one of
-// those away would rename "type", the key half the documented objects are told
-// apart by.
+// case, type, _ — is a name the grammar reads as a keyword only where a
+// keyword can stand, and remains a legal field name everywhere else. Spelling
+// one of those away would rename "type", the key half the documented objects
+// are told apart by.
 //
 //nolint:gochecknoglobals // immutable lookup table, not mutable global state
 var keywords = map[model.Key]bool{
@@ -25,9 +27,9 @@ var keywords = map[model.Key]bool{
 	"return": true, "try": true, "while": true, "with": true, "yield": true,
 }
 
-// FieldName represents a field key rendered as the name of a Python field. It
-// stands apart from [ClassName] because Python spells the two differently: a
-// class is declared by capitalized words, a field by the lowercase ones the
+// FieldName represents a field key rendered as the name of a Python field.
+// It stands apart from [ClassName] because Python spells the two differently:
+// a class is declared by capitalized words, a field by the lowercase ones the
 // documentation already gives.
 type FieldName struct {
 	key model.Key

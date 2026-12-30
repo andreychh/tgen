@@ -13,15 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task:
-          - go
-          - md
-          - yml
-          - toml
-          - gha
-          - renovate
-          - reuse
-          - typos
+        task: [go, golangci, mod, md, mise, yml, toml, gha, renovate, reuse, typos, goreleaser]
     timeout-minutes: 15
     runs-on: ubuntu-24.04
     permissions:
@@ -30,5 +22,5 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: jdx/mise-action@6be3c7ed4c21d4f76b208d351d95aac273ebb76d  # v5.2.4
         with:
-          version: v2026.10.21
-      - run: task lint:${{ matrix.task }}
+          version: v2026.12.16
+      - run: mise run lint:${{ matrix.task }}

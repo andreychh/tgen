@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package python
 
@@ -13,11 +15,11 @@ import (
 // annotates as the answer, and the template rendering the body reading it.
 //
 // The Go target parts four variants here, two of them for a union, because
-// encoding/json cannot decode into an interface and a method answering with one
-// has to hand the payload to a decoder written by hand. Pydantic tells a union
-// apart on its own, so what is left is the one distinction the documentation
-// itself draws: whether a method answers with a value or only reports that it
-// worked.
+// encoding/json cannot decode into an interface and a method answering with
+// one has to hand the payload to a decoder written by hand. Pydantic tells
+// a union apart on its own, so what is left is the one distinction the
+// documentation itself draws: whether a method answers with a value or only
+// reports that it worked.
 //
 //sumtype:decl
 type Return interface {
@@ -91,8 +93,8 @@ func NewResult(r ir.Result) Result {
 }
 
 // Return returns the [Return] variant rendering the result. It panics on a
-// result of a kind the target renders nothing for, the documentation drawing one
-// distinction here and this reading both sides of it.
+// result of a kind the target renders nothing for, the documentation drawing
+// one distinction here and this reading both sides of it.
 func (r Result) Return() Return {
 	switch inner := r.inner.(type) {
 	case ir.Confirmation:

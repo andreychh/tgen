@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package python
 
@@ -36,13 +38,14 @@ func (f Field) Annotation() string {
 	return NewAnnotation(f.inner.Type, f.inner.Optionality).Value()
 }
 
-// Assignment returns what the declaration stands equal to: the None an optional
-// field defaults to, and the key it is read from where the attribute it
-// declares stopped spelling that key. It is empty for a required field whose
-// attribute spells its key, which is what leaves the annotation standing alone.
+// Assignment returns what the declaration stands equal to: the None an
+// optional field defaults to, and the key it is read from where the attribute
+// it declares stopped spelling that key. It is empty for a required field
+// whose attribute spells its key, which is what leaves the annotation standing
+// alone.
 //
-// The key is written per field rather than derived for every field at once. One
-// key of the documented API — from — is a word Python reserves, so a rule
+// The key is written per field rather than derived for every field at once.
+// One key of the documented API — from — is a word Python reserves, so a rule
 // covering every model would be a rule the whole API pays for and one field
 // uses, and it would misread the first key that ever ends in an underscore of
 // its own.

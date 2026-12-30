@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package corrected
 
@@ -47,6 +49,7 @@ func (t VariantTable) Insert(refs ...model.Reference) error {
 	return nil
 }
 
+// Lookup implements [pipeline.Table.Lookup].
 func (t VariantTable) Lookup(key model.VariantKey) (parsed.Variant, bool) {
 	if variant, exists := t.added.Lookup(key); exists {
 		return variant, true
@@ -54,10 +57,12 @@ func (t VariantTable) Lookup(key model.VariantKey) (parsed.Variant, bool) {
 	return t.base.Lookup(key)
 }
 
+// Count implements [pipeline.Table.Count].
 func (t VariantTable) Count() int {
 	return t.base.Count() + t.added.Count()
 }
 
+// All implements [pipeline.Table.All].
 func (t VariantTable) All() iter.Seq2[model.VariantKey, parsed.Variant] {
 	return func(yield func(model.VariantKey, parsed.Variant) bool) {
 		for key, variant := range t.base.All() {

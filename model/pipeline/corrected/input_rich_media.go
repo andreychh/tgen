@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package corrected
 
@@ -24,8 +26,8 @@ const (
 )
 
 // InputRichMedia is a [Rule] that introduces the InputRichMedia union — a
-// media element embedded in a rich message — and redirects every field
-// typed as their union to it.
+// media element embedded in a rich message — and redirects every field typed
+// as their union to it.
 type InputRichMedia struct{}
 
 // Apply implements [Rule]. It fails when inputrichmedia already names
@@ -74,8 +76,8 @@ func (r InputRichMedia) definitions(base Definitions) (Definitions, error) {
 	return out, nil
 }
 
-// variants returns base listing InputRichMedia's six variants, each already
-// a documented object. It fails when the union already lists one of them.
+// variants returns base listing InputRichMedia's six variants, each already a
+// documented object. It fails when the union already lists one of them.
 func (r InputRichMedia) variants(base parsed.Variants) (parsed.Variants, error) {
 	out := NewVariantTable(base, inputRichMediaRef)
 	err := out.Insert(
@@ -92,9 +94,9 @@ func (r InputRichMedia) variants(base parsed.Variants) (parsed.Variants, error) 
 	return out, nil
 }
 
-// inputRichMediaMapping is a [pipeline.Mapping] that redirects a field
-// typed as the six-variant input rich media union to InputRichMedia; every
-// other field rides through unchanged.
+// inputRichMediaMapping is a [pipeline.Mapping] that redirects a field typed
+// as the six-variant input rich media union to InputRichMedia; every other
+// field rides through unchanged.
 type inputRichMediaMapping struct{}
 
 // Apply implements [pipeline.Mapping]. It never fails.

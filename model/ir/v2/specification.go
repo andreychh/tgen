@@ -1,17 +1,19 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
-// Package ir reads the normalized tables of the last pipeline stage as the
-// records a target renders: it joins a definition with what it owns, binds
-// every type to the definition it names, and puts both in the order their
-// source gave them. It is the pipeline's exit — nothing rewrites the
+// Package ir reads the normalized tables of the last pipeline stage as
+// the records a target renders: it joins a definition with what it owns,
+// binds every type to the definition it names, and puts both in the order
+// their source gave them. It is the pipeline's exit — nothing rewrites the
 // specification after it, and no target reaches past it to a table.
 //
 // Records are read as one sequence rather than one per kind. The page numbers
-// its headings in a single run, so an object, a union and a method stand beside
-// each other in it, and a target walking the sequence writes its file the way
-// the page reads. A definition tgen introduces has no place on the page and
-// follows every definition that has one.
+// its headings in a single run, so an object, a union and a method stand
+// beside each other in it, and a target walking the sequence writes its file
+// the way the page reads. A definition tgen introduces has no place on the
+// page and follows every definition that has one.
 package ir
 
 import (

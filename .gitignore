@@ -1,4 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Andrey Chernykh
+# SPDX-License-Identifier: MIT
+
 # Binaries for programs and plugins
+/tgen
 *.exe
 *.exe~
 *.dll
@@ -24,7 +28,7 @@ go.work.sum
 # GoReleaser distribution folder
 dist/
 
-# Task cache
+# Legacy Task cache
 .task/
 
 # Env

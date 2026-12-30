@@ -1,11 +1,14 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package cli
 
 import (
-	"github.com/andreychh/tgen/meta"
 	"github.com/spf13/cobra"
+
+	"github.com/andreychh/tgen/meta"
 )
 
 // NewRootCommand returns the primary application command ("tgen").

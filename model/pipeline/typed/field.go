@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package typed
 
@@ -24,8 +26,8 @@ type Field struct {
 	Description prose.Phrase
 }
 
-// FieldMapping maps a unified field into a typed field by decoding the prose of
-// its type column into a type expression.
+// FieldMapping maps a unified field into a typed field by decoding the prose
+// of its type column into a type expression.
 type FieldMapping struct{}
 
 // NewFieldMapping constructs a FieldMapping.

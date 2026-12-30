@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package golang
 
@@ -39,8 +41,8 @@ func (o Object) Name() string {
 	return NewName(o.inner.Name).Value()
 }
 
-// Fields returns the fields the object declares, in the order the documentation
-// listed them.
+// Fields returns the fields the object declares, in the order the
+// documentation listed them.
 func (o Object) Fields() []Field {
 	return slices.NewMapped(o.inner.Fields, NewField)
 }
@@ -57,9 +59,9 @@ func (o Object) Files() []Attached {
 	return slices.NewMapped(o.inner.Files, NewAttached)
 }
 
-// Rewrites reports whether the object has to rewrite itself into JSON because a
-// union reaching a file admits it. An object holding a file of its own rewrites
-// itself anyway; this is what obliges the ones holding none.
+// Rewrites reports whether the object has to rewrite itself into JSON because
+// a union reaching a file admits it. An object holding a file of its own
+// rewrites itself anyway; this is what obliges the ones holding none.
 func (o Object) Rewrites() bool {
 	return o.inner.Rewrites
 }

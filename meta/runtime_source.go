@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package meta
 
@@ -8,8 +10,8 @@ import (
 	"runtime/debug"
 )
 
-// RuntimeSource provides binary metadata from the build information embedded by
-// the Go toolchain.
+// RuntimeSource provides binary metadata from the build information embedded
+// by the Go toolchain.
 //
 // VCS fields (vcs.revision, vcs.time, vcs.modified) are read from
 // [debug.BuildInfo.Settings]. Version and GoVersion are read from the module

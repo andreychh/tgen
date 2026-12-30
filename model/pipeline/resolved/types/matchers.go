@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 // Package types decodes the prose of a method's return clause into a type
 // expression.
@@ -7,11 +9,11 @@
 // [ReturnType] is the entry point: wrap a method's description prose and call
 // its Value method to obtain the return type.
 //
-// Decoding is driven by [Rule] implementations — [ReturnsRule], [ReturnedRule],
-// [ArrayRule], and [UnionRule] — each recognizing one structural form of the
-// clause. The machinery they are tried by comes from [grammar]: a choice takes
-// the first of them to match, and a search applies that choice at every
-// position in the paragraph until one matches.
+// Decoding is driven by [Rule] implementations — [ReturnsRule],
+// [ReturnedRule], [ArrayRule], and [UnionRule] — each recognizing one
+// structural form of the clause. The machinery they are tried by comes from
+// [grammar]: a choice takes the first of them to match, and a search applies
+// that choice at every position in the paragraph until one matches.
 package types
 
 import (
@@ -33,8 +35,9 @@ func NewNamed() Named {
 	return Named{}
 }
 
-// Matches reports whether the inline is a link to an in-page anchor and returns
-// the reference it addresses. The reference is empty when the report is false.
+// Matches reports whether the inline is a link to an in-page anchor and
+// returns the reference it addresses. The reference is empty when the report
+// is false.
 func (Named) Matches(inline prose.Inline) (model.Reference, bool) {
 	target, ok := grammar.NewAnchor().Matches(inline)
 	if !ok {
@@ -55,8 +58,8 @@ func NewPrimitive() Primitive {
 }
 
 // Matches reports whether the inline is an italic text run naming a built-in
-// type and returns the kind it names. Space around the word is ignored. The
-// kind is empty when the report is false.
+// type and returns the kind it names. Space around the word is ignored.
+// The kind is empty when the report is false.
 func (p Primitive) Matches(inline prose.Inline) (primitive.Kind, bool) {
 	content, ok := grammar.NewItalic().Matches(inline)
 	if !ok {

@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package parsed
 
@@ -26,7 +28,8 @@ func NewKey(td *goquery.Selection) Key {
 	return Key{td: td}
 }
 
-// Value returns the key. It fails when the cell is not a snake_case identifier.
+// Value returns the key. It fails when the cell is not a snake_case
+// identifier.
 func (k Key) Value() (model.Key, error) {
 	key := k.td.Text()
 	if !keyPattern.MatchString(key) {

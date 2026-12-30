@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package types
 
@@ -13,8 +15,8 @@ import (
 	"github.com/andreychh/tgen/model/typeexpr"
 )
 
-// Lexer is a tokenizer over the prose of a type cell, recognizing built-in type
-// words through a primitive vocabulary.
+// Lexer is a tokenizer over the prose of a type cell, recognizing built-in
+// type words through a primitive vocabulary.
 type Lexer struct {
 	phrase     prose.Phrase
 	primitives typeexpr.Primitives
@@ -60,8 +62,8 @@ func (l Lexer) inline(node prose.Inline) ([]Token, error) {
 }
 
 // words returns the structural and primitive tokens the content of a text run
-// lexes to. It fails on an "Array" that "of" does not follow and on a word that
-// names no built-in type.
+// lexes to. It fails on an "Array" that "of" does not follow and on a word
+// that names no built-in type.
 func (l Lexer) words(content string) ([]Token, error) {
 	var out []Token
 	cursor := NewCursor(split(content))

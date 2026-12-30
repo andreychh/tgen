@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package corrected
 
@@ -21,9 +23,9 @@ const (
 )
 
 // RichText is a [Rule] that introduces RichTextPlain and RichTextSequence —
-// the two RichText variants the documentation writes as prose (a plain
-// String, an Array of RichText) rather than as list items — and adds them as
-// variants of the documented RichText union.
+// the two RichText variants the documentation writes as prose (a plain String,
+// an Array of RichText) rather than as list items — and adds them as variants
+// of the documented RichText union.
 type RichText struct{}
 
 // Apply implements [Rule]. It fails when richtextplain or richtextsequence
@@ -100,8 +102,8 @@ func (r RichText) aliases() Aliases {
 }
 
 // variants returns base listing RichTextPlain and RichTextSequence as variants
-// of the documented RichText union too, after the ones it already lists. It
-// fails when the union already lists either.
+// of the documented RichText union too, after the ones it already lists.
+// It fails when the union already lists either.
 func (r RichText) variants(base parsed.Variants) (parsed.Variants, error) {
 	out := NewVariantTable(base, richTextRef)
 	err := out.Insert(

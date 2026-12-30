@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package cli
 
@@ -9,13 +11,14 @@ import (
 	"time"
 
 	"github.com/PuerkitoBio/goquery"
+	"github.com/spf13/cobra"
+
 	"github.com/andreychh/tgen/meta"
 	ir "github.com/andreychh/tgen/model/ir/v2"
 	"github.com/andreychh/tgen/output"
 	"github.com/andreychh/tgen/source"
 	"github.com/andreychh/tgen/targets"
 	"github.com/andreychh/tgen/targets/python"
-	"github.com/spf13/cobra"
 )
 
 // NewPythonCommand returns the "python" subcommand.

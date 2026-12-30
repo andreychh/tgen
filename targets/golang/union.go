@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package golang
 
@@ -10,9 +12,9 @@ import (
 	"github.com/andreychh/tgen/pkg/slices"
 )
 
-// Union represents the Go declaration of a union nothing tells the variants of
-// apart: the interface and the marker each variant carries. A decoder is not
-// among them. Which variant a payload holds is not written anywhere the
+// Union represents the Go declaration of a union nothing tells the variants
+// of apart: the interface and the marker each variant carries. A decoder is
+// not among them. Which variant a payload holds is not written anywhere the
 // specification can be read from — one union is told apart by the shape of the
 // JSON, another by trying its variants in turn, a third is only ever sent — so
 // the decoder is written by hand, in the block claiming this reference.
@@ -82,9 +84,9 @@ func (v Variant) Name() string {
 }
 
 // DiscriminatedUnion represents the Go declaration of a union one key tells
-// every variant of apart: the interface, the marker each variant carries, and —
-// when a response ever carries the union — the decoder reading that key off the
-// payload to pick one.
+// every variant of apart: the interface, the marker each variant carries,
+// and — when a response ever carries the union — the decoder reading that key
+// off the payload to pick one.
 type DiscriminatedUnion struct {
 	inner ir.DiscriminatedUnion
 }
@@ -142,8 +144,8 @@ func (u DiscriminatedUnion) Direction() Direction {
 }
 
 // DiscriminatedVariant represents the Go declaration of one variant of a
-// discriminated union: the marker tying the type it names to the interface, and
-// the value the decoder picks it by.
+// discriminated union: the marker tying the type it names to the interface,
+// and the value the decoder picks it by.
 type DiscriminatedVariant struct {
 	inner ir.DiscriminatedVariant
 }

@@ -21,12 +21,12 @@ linters:
     - canonicalheader  # Canonicalheader checks whether net/http.Header uses canonical header.
     - containedctx  # Containedctx is a linter that detects struct contained context.Context field.
     - contextcheck  # Check whether the function uses a non-inherited context.
-    # - copyloopvar [duplicate go1.22] # A linter detects places where loop variables are copied.
+    - copyloopvar  # A linter detects places where loop variables are copied.
     # - cyclop [duplicate gocyclo] # Checks function and package cyclomatic complexity.
     # - decorder [too strict] # Check declaration order and count of types, constants, variables and functions.
     - depguard  # Go linter that checks if package imports are in a list of acceptable packages.
     - dogsled  # Checks assignments with too many blank identifiers (e.g. x, _, _, _, := f()).
-    # - dupl [unstable] # Detects duplicate fragments of code.
+    - dupl  # Detects duplicate fragments of code.
     - dupword  # Checks for duplicate words in the source code.
     - durationcheck  # Check for two durations multiplied together.
     - embeddedstructfieldcheck  # Embedded types should be at the top of the field list of a struct, and there must be an empty line separating embedded fields from regular fields.
@@ -52,15 +52,15 @@ linters:
     - goconst  # Finds repeated strings that could be replaced by a constant.
     - gocritic  # Provides diagnostics that check for bugs, performance and style issues.
     - gocyclo  # Computes and checks the cyclomatic complexity of functions.
-    # - godoclint [unstable] # Checks Golang's documentation practice (godoc). TODO #54: re-enable when architecture stabilizes
+    # - godoclint [unstable] # Checks Golang's documentation practice (godoc).
     - godot  # Check if comments end in a period.
-    # - godox [style] # Detects usage of FIXME and other keywords inside comments.
+    - godox  # Flag TODO, BUG and FIXME comments.
     # - goheader [duplicate reuse] # Check if file header matches to pattern.
     - gomoddirectives  # Manage the use of 'replace', 'retract', and 'excludes' directives in go.mod.
     # - gomodguard [not applicable] # Allow and blocklist linter for direct Go module dependencies. This is different from depguard where there are different block types for example version constraints and module recommendations.
     - goprintffuncname  # Checks that printf-like functions are named with f at the end.
     - gosec  # Inspects source code for security problems.
-    # - gosmopolitan [not applicable] # Report certain i18n/l10n anti-patterns in your Go codebase.
+    - gosmopolitan  # Report certain i18n/l10n anti-patterns in your Go codebase.
     - govet  # Vet examines Go source code and reports suspicious constructs. It is roughly the same as 'go vet' and uses its passes.
     - grouper  # Analyze expression groups.
     - iface  # Detect the incorrect use of interfaces, helping developers avoid interface pollution.
@@ -70,14 +70,14 @@ linters:
     - interfacebloat  # A linter that checks the number of methods inside an interface.
     - intrange  # Intrange is a linter to find places where for loops could make use of an integer range.
     - iotamixing  # Checks if iotas are being used in const blocks with other non-iota declarations.
-    # - ireturn [too strict] # Accept Interfaces, Return Concrete Types.
+    # - ireturn [too strict] # The IR returns sealed interfaces for sum types.
     # - lll [duplicate golines] # Reports long lines.
     - loggercheck  # Checks key value pairs for common logger libraries (kitlog,klog,logr,slog,zap).
     - maintidx  # Maintidx measures the maintainability index of each function.
     - makezero  # Find slice declarations with non-zero initial length.
     - mirror  # Reports wrong mirror patterns of bytes/strings usage.
     # - misspell [duplicate typos] # Finds commonly misspelled English words.
-    # - mnd [too strict] # An analyzer to detect magic numbers.
+    # - mnd [too strict] # Parser rules use literal field positions and token counts.
     - modernize  # A suite of analyzers that suggest simplifications to Go code, using modern language and library features.
     - musttag  # Enforce field tags in (un)marshaled structs.
     # - nakedret [style] # Checks that functions with naked returns are not longer than a maximum size (can be zero).
@@ -99,7 +99,7 @@ linters:
     # - protogetter [not applicable] # Reports direct reads from proto message fields when getters should be used.
     - reassign  # Checks that package variables are not reassigned.
     - recvcheck  # Checks for receiver type consistency.
-    # - revive [style] # Fast, configurable, extensible, flexible, and beautiful linter for Go. Drop-in replacement of golint.
+    - revive  # Fast, configurable, extensible, flexible, and beautiful linter for Go. Drop-in replacement of golint.
     # - rowserrcheck [not applicable] # Checks whether Rows.Err of rows is checked successfully.
     - sloglint  # Ensure consistent code style when using log/slog.
     # - spancheck [not applicable] # Checks for mistakes with OpenTelemetry/Census spans.
@@ -120,7 +120,7 @@ linters:
     - usetesting  # Reports uses of functions with replacement inside the testing package.
     - varnamelen  # Checks that the length of a variable's name matches its scope.
     - wastedassign  # Finds wasted assignment statements.
-    # - whitespace [style] # Whitespace is a linter that checks for unnecessary newlines at the start and end of functions, if, for, etc.
+    - whitespace  # Whitespace is a linter that checks for unnecessary newlines at the start and end of functions, if, for, etc.
     # - wrapcheck [too strict] # Checks that errors returned from external packages are wrapped.
     # - wsl [deprecated wsl_v5] # New major version. Use wsl_v5 instead.
     # - wsl_v5 [style] # Add or remove empty lines.
@@ -128,6 +128,9 @@ linters:
   settings:
     embeddedstructfieldcheck:
       forbid-mutex: true
+    gochecksumtype:
+      default-signifies-exhaustive: false
+      include-shared-interfaces: false
     gocognit:
       min-complexity: 15
     gocyclo:
@@ -171,10 +174,24 @@ linters:
           - gochecknoglobals
 formatters:
   enable:
-    - gofumpt
-    - golines
+    - gci  # Check if code and import statements are formatted, with additional rules.
+    # - gofmt [covered by gofumpt] # Check if the code is formatted according to 'gofmt' command.
+    - gofumpt  # Enforce a stricter format than gofmt, while being backwards compatible.
+    # - goimports [opinionated] # Checks if the code and import statements are formatted according to the 'goimports' command.
+    - golines  # Checks if code is formatted, and fixes long lines.
+    # - swaggo [not applicable] # Check if swaggo comments are formatted.
   settings:
+    gci:
+      sections:
+        - standard
+        - default
+        - localmodule
     gofumpt:
-      extra-rules: true
+      extra:
+        group-params: true
+        clothe-returns: true
+        balance-calls: true
+    golines:
+      max-len: 120
 run:
   relative-path-mode: gitroot

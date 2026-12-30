@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package source_test
 
@@ -10,9 +12,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/andreychh/tgen/source"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/andreychh/tgen/source"
 )
 
 func TestFileSource_Open(t *testing.T) {

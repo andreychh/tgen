@@ -5,29 +5,20 @@ SPDX-License-Identifier: MIT
 
 # tgen
 
-[![REUSE status](https://api.reuse.software/badge/github.com/andreychh/tgen)](https://api.reuse.software/info/github.com/andreychh/tgen)
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/andreychh/tgen)](https://github.com/andreychh/tgen/releases)
-[![Telegram Bot API v10.5](https://img.shields.io/static/v1?label=Telegram%20Bot%20API&color=2AABEE&logo=telegram&message=v10.5)](https://core.telegram.org/bots/api#november-22-2026)
+[![REUSE status](https://api.reuse.software/badge/github.com/andreychh/tgen)](https://api.reuse.software/info/github.com/andreychh/tgen) [![GitHub release (latest by date)](https://img.shields.io/github/v/release/andreychh/tgen)](https://github.com/andreychh/tgen/releases) [![Telegram Bot API v10.5](https://img.shields.io/static/v1?label=Telegram%20Bot%20API&color=2AABEE&logo=telegram&message=v10.5)](https://core.telegram.org/bots/api#november-22-2026)
 <!--
 [![codecov](https://codecov.io/gh/andreychh/tgen/graph/badge.svg?token=CRAB598PR3)](https://codecov.io/gh/andreychh/tgen)
 -->
 
-**tgen** is a command-line tool that generates ready-to-use API bindings from
-the [Telegram Bot API HTML documentation][telegram-api].
+**tgen** is a command-line tool that generates ready-to-use API bindings from the [Telegram Bot API HTML documentation][telegram-api].
 
-Instead of relying on manually updated boilerplate, tgen parses the specification to generate
-strongly-typed client code in Go and Python.
+Instead of relying on manually updated boilerplate, tgen parses the specification to generate strongly-typed client code in Go and Python.
 
 ## Features
 
-* **Up-to-Date by Default:** New API methods and standard types are picked up automatically — just
-  run `tgen go` or `tgen python` after a new Telegram Bot API release.
-* **Spec-Faithful Naming:** Every name from the Telegram Bot API — methods, types, and fields — is
-  carried over unchanged, adapted to the target language's naming conventions (`message_id` →
-  `MessageID` in Go, unchanged in Python).
-* **Spec-Faithful Types:** Ambiguous spec types become real types. The Telegram API describes
-  `chat_id` as `Integer or String`. Instead of collapsing this into `any`, tgen generates a proper
-  union type with explicit variants:
+* **Up-to-Date by Default:** New API methods and standard types are picked up automatically — just run `tgen go` or `tgen python` after a new Telegram Bot API release.
+* **Spec-Faithful Naming:** Every name from the Telegram Bot API — methods, types, and fields — is carried over unchanged, adapted to the target language's naming conventions (`message_id` → `MessageID` in Go, unchanged in Python).
+* **Spec-Faithful Types:** Ambiguous spec types become real types. The Telegram API describes `chat_id` as `Integer or String`. Instead of collapsing this into `any`, tgen generates a proper union type with explicit variants:
 
     ```go
     // address a public channel by username
@@ -58,8 +49,7 @@ go install github.com/andreychh/tgen@latest
 
 ### Pre-built Binaries
 
-You can download pre-compiled binaries for your operating system (Linux, macOS, Windows) from
-the [Releases page][releases].
+You can download pre-compiled binaries for your operating system (Linux, macOS, Windows) from the [Releases page][releases].
 
 ## Usage
 
@@ -67,8 +57,7 @@ tgen uses subcommands to target specific languages: `go` and `python`.
 
 ### Fetch from the web
 
-Downloads and parses the specification directly from the Telegram website, writing the generated
-files to `./api`:
+Downloads and parses the specification directly from the Telegram website, writing the generated files to `./api`:
 
 ```bash
 tgen go --out ./api
@@ -77,8 +66,7 @@ tgen python --out ./api
 
 ### Use a local file
 
-If you have downloaded the HTML specification locally, pass the file path using the `--spec` or `-s`
-flag. This is recommended to ensure build reproducibility and avoid network issues:
+If you have downloaded the HTML specification locally, pass the file path using the `--spec` or `-s` flag. This is recommended to ensure build reproducibility and avoid network issues:
 
 ```bash
 # Download the specification
@@ -95,12 +83,9 @@ tgen python -s ./api.html -o ./api
 
 ### Go
 
-Each Telegram Bot API method is a struct you populate with parameters and call directly on a
-`Connection` to get a typed response. You can replace `HTTPConnection` with any implementation to
-add retries, proxy requests, or inject `FakeConnection` in tests.
+Each Telegram Bot API method is a struct you populate with parameters and call directly on a `Connection` to get a typed response. You can replace `HTTPConnection` with any implementation to add retries, proxy requests, or inject `FakeConnection` in tests.
 
-The following script checks bot permissions, sends a release photo with an inline button, and reacts
-to the sent message.
+The following script checks bot permissions, sends a release photo with an inline button, and reacts to the sent message.
 
 ```go
 package main
@@ -185,10 +170,7 @@ func main() {
 
 #### Testing
 
-`FakeConnection` lets you test bot logic without a network connection. It replays a fixed sequence
-of `Call`s, each pairing the method it expects with the `Response` it answers — `Ok` to decode a
-value, `Err` to return an error. A call too many, or a call to a method the next `Call` does not
-name, panics.
+`FakeConnection` lets you test bot logic without a network connection. It replays a fixed sequence of `Call`s, each pairing the method it expects with the `Response` it answers — `Ok` to decode a value, `Err` to return an error. A call too many, or a call to a method the next `Call` does not name, panics.
 
 ```go
 // BroadcastMessage sends text to every chat, returning the IDs of chats where the bot is banned.
@@ -221,20 +203,15 @@ func TestBroadcastMessage_SkipsBannedChats(t *testing.T) {
 
 #### Exhaustiveness checking
 
-All union types are sealed interfaces annotated with `//sumtype:decl`. Use [go-check-sumtype]
-(available in [golangci-lint]) to catch type switches that don't cover all variants.
+All union types are sealed interfaces annotated with `//sumtype:decl`. Use [go-check-sumtype] (available in [golangci-lint]) to catch type switches that don't cover all variants.
 
 ### Python
 
-Each Telegram Bot API method is a pydantic model you instantiate with parameters and call directly
-on a `Connection` to get a typed response. The client is synchronous. You can replace
-`HTTPConnection` with any implementation to add retries, proxy requests, or inject `FakeConnection`
-in tests.
+Each Telegram Bot API method is a pydantic model you instantiate with parameters and call directly on a `Connection` to get a typed response. The client is synchronous. You can replace `HTTPConnection` with any implementation to add retries, proxy requests, or inject `FakeConnection` in tests.
 
 **Dependencies:** `pip install pydantic httpx`
 
-The following script checks bot permissions, sends a release photo with an inline button, and reacts
-to the sent message.
+The following script checks bot permissions, sends a release photo with an inline button, and reacts to the sent message.
 
 ```python
 import sys
@@ -313,10 +290,7 @@ if __name__ == "__main__":
 
 #### Testing
 
-`FakeConnection` lets you test bot logic without a network connection. It replays a fixed sequence
-of `Call`s, each pairing the method it expects with the `Response` it answers — a `Response` being
-either a result to decode or an `Error` to raise. A call too many, or a call to a method the next
-`Call` does not name, raises `RuntimeError`.
+`FakeConnection` lets you test bot logic without a network connection. It replays a fixed sequence of `Call`s, each pairing the method it expects with the `Response` it answers — a `Response` being either a result to decode or an `Error` to raise. A call too many, or a call to a method the next `Call` does not name, raises `RuntimeError`.
 
 ```python
 def broadcast_message(conn: Connection, chats: list[ID], text: str) -> list[ID]:
@@ -349,15 +323,13 @@ def test_broadcast_skips_banned_chats():
 
 ## Contributing
 
-Contributions are welcome! As the project evolves, help with refining the HTML parser and generation
-templates is highly appreciated. Whether you're fixing a bug, improving documentation, or adding a
-new feature — feel free to open a pull request.
+Contributions are welcome! As the project evolves, help with refining the HTML parser and generation templates is highly appreciated. Whether you're fixing a bug, improving documentation, or adding a new feature — feel free to open a pull request.
 
 ### Getting started
 
-1. Install [mise-en-place][mise] — the toolchain manager we use.
+1. Install [mise-en-place][mise] version 2026.12.16 or later.
 
-2. Set up the toolchain — installs Go, Task, and all other tools declared in `.config/mise.toml`:
+2. Install the tools pinned in `.config/mise.toml`.
 
    ```bash
    mise install
@@ -366,24 +338,25 @@ new feature — feel free to open a pull request.
 3. Explore available tasks:
 
    ```bash
-   task --list
+   mise tasks
    ```
 
-4. Before submitting a PR, make sure linters and tests pass:
+4. Run `mise run format` to apply automatic fixes. Use `mise run stands:generate` to regenerate both clients after changing the generator or updating the Bot API.
+
+5. Before submitting a PR, run the linters, unit tests and both client stands.
 
    ```bash
-   task check
+   mise run check
    ```
 
-   If this fails in your environment for reasons unrelated to your changes,
-   please [open an issue][new-issue].
+   If this fails in your environment for reasons unrelated to your changes, please [open an issue][new-issue].
 
 > [!TIP]
-> [Renovate][renovate] automatically keeps all dependencies up to date. Once its PRs are merged, run
-> the following to update your local toolchain:
+>
+> [Renovate][renovate] automatically keeps all dependencies up to date. Once its PRs are merged, run the following to update your local toolchain:
 >
 > ```bash
-> mise upgrade
+> mise install
 > ```
 
 [telegram-api]: https://core.telegram.org/bots/api

@@ -1,6 +1,10 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
+// Package targets adapts metadata and documentation links for the Go and
+// Python templates.
 package targets
 
 import "github.com/andreychh/tgen/meta"

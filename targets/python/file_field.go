@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package python
 
@@ -11,8 +13,8 @@ import (
 // filed represents what every field reaching a file holds whatever hands its
 // file over: the attribute the model is read off by, and the key the value
 // travels under. No file the documented API names spells the two differently,
-// and they are held apart regardless, since the dump is told what to leave out
-// by attribute and told back what to write by key — a file field whose key
+// and they are held apart regardless, since the dump is told what to leave
+// out by attribute and told back what to write by key — a file field whose key
 // Python reserves would part them with nothing here to change.
 type filed struct {
 	inner ir.FileField
@@ -41,10 +43,10 @@ func (f filed) file() bool {
 	return f.inner.Kind == model.FileKindFile
 }
 
-// carrying returns the name of the template handing over the file a field holds
-// inside. It does not turn on where the field sits: such a field rewrites itself
-// into the JSON its owner carries wherever it stands, so a parameter and a field
-// hand it over the same way.
+// carrying returns the name of the template handing over the file a field
+// holds inside. It does not turn on where the field sits: such a field
+// rewrites itself into the JSON its owner carries wherever it stands, so a
+// parameter and a field hand it over the same way.
 func (f filed) carrying() string {
 	if f.inner.Type.Dimensionality() > 0 {
 		return "file_resolve_array"
@@ -73,8 +75,8 @@ func (p Placed) Template() string {
 }
 
 // Attached represents a field of an object that reaches a file. An object sits
-// inside a value of the request and owns no key of it, so its file travels in a
-// part under a generated key and leaves behind a reference to that key.
+// inside a value of the request and owns no key of it, so its file travels in
+// a part under a generated key and leaves behind a reference to that key.
 type Attached struct {
 	filed
 }

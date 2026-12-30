@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package golang
 
@@ -9,12 +11,12 @@ import (
 	ir "github.com/andreychh/tgen/model/ir/v2"
 )
 
-// UnionField represents a field its owner has to decode by hand. Nothing but a
-// union needs one: encoding/json reaches into every other type on its own, but
-// it cannot pick which variant an interface holds, so the field is shadowed by
-// raw JSON and dispatched once the rest of the object is decoded. It is built
-// only for a field whose type names a union, and so is never asked to shadow a
-// field with nothing to shadow.
+// UnionField represents a field its owner has to decode by hand. Nothing but
+// a union needs one: encoding/json reaches into every other type on its own,
+// but it cannot pick which variant an interface holds, so the field is
+// shadowed by raw JSON and dispatched once the rest of the object is decoded.
+// It is built only for a field whose type names a union, and so is never asked
+// to shadow a field with nothing to shadow.
 type UnionField struct {
 	inner ir.Field
 }
@@ -36,8 +38,8 @@ func (f UnionField) Tag() string {
 	return NewRequiredTag(f.inner.Key).Value()
 }
 
-// Shadow returns the Go type holding the raw JSON of the field, enclosed in one
-// slice per dimension so it shadows the field's own shape.
+// Shadow returns the Go type holding the raw JSON of the field, enclosed in
+// one slice per dimension so it shadows the field's own shape.
 func (f UnionField) Shadow() string {
 	return strings.Repeat("[]", int(f.inner.Type.Dimensionality())) + "json.RawMessage"
 }

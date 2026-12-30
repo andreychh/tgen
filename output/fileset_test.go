@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package output_test
 
@@ -10,13 +12,15 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/andreychh/tgen/output"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/andreychh/tgen/output"
 )
 
-// partial represents a view that writes content and then returns err, as a
-// template stopped midway by an assert does. A nil err renders content in full.
+// partial represents a view that writes content and then returns err,
+// as a template stopped midway by an assert does. A nil err renders content in
+// full.
 type partial struct {
 	content string
 	err     error

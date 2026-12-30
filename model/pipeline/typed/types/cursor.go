@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package types
 
@@ -29,9 +31,9 @@ func (c *Cursor[T]) Peek() (T, bool) {
 	return c.items[c.pos], true
 }
 
-// Take consumes the current item and returns it. The boolean reports whether an
-// item was available; on an exhausted cursor it is false and the item is the
-// zero value.
+// Take consumes the current item and returns it. The boolean reports whether
+// an item was available; on an exhausted cursor it is false and the item is
+// the zero value.
 func (c *Cursor[T]) Take() (T, bool) {
 	if c.Done() {
 		var zero T

@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package types
 
@@ -8,9 +10,9 @@ import (
 	"github.com/andreychh/tgen/model/primitive"
 )
 
-// Token is one lexical unit of a type expression. Its variants split into value
-// tokens that denote a type ([Ref], [Primitive]) and structural tokens that mark
-// composition ([ArrayOf], [Or], [Series]).
+// Token is one lexical unit of a type expression. Its variants split into
+// value tokens that denote a type ([Ref], [Primitive]) and structural tokens
+// that mark composition ([ArrayOf], [Or], [Series]).
 //
 //sumtype:decl
 type Token interface {
@@ -34,7 +36,8 @@ func (r Ref) Reference() model.Reference {
 
 func (Ref) isToken() {}
 
-// Primitive is a built-in type word, one of the closed set of [primitive.Kind].
+// Primitive is a built-in type word, one of the closed set of
+// [primitive.Kind].
 type Primitive struct {
 	kind primitive.Kind
 }

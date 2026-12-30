@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package golang
 
@@ -38,20 +40,20 @@ func (f filed) Tag() string {
 	return NewTag(f.inner.Key, f.inner.Optionality).Value()
 }
 
-// Array reports whether the declaration holds a sequence, each element of which
-// hands its own file over.
+// Array reports whether the declaration holds a sequence, each element of
+// which hands its own file over.
 func (f filed) Array() bool {
 	return f.inner.Type.Dimensionality() > 0
 }
 
-// Optional reports whether the caller may leave the declaration unset, which
-// leaves nothing to hand over.
+// Optional reports whether the caller may leave the declaration unset,
+// which leaves nothing to hand over.
 func (f filed) Optional() bool {
 	return bool(f.inner.Optionality)
 }
 
-// file reports whether the declaration is the file itself rather than something
-// holding one inside.
+// file reports whether the declaration is the file itself rather than
+// something holding one inside.
 func (f filed) file() bool {
 	return f.inner.Kind == model.FileKindFile
 }
@@ -66,8 +68,9 @@ func (f filed) carried() string {
 	return "json.RawMessage"
 }
 
-// carrying returns the name of the template handing over the file a declaration
-// holds inside, which for the same reason does not depend on where it sits.
+// carrying returns the name of the template handing over the file a
+// declaration holds inside, which for the same reason does not depend on where
+// it sits.
 func (f filed) carrying() string {
 	if f.Array() {
 		return "file_resolve_array"
@@ -106,12 +109,12 @@ func (p Placed) Shadow() string {
 	return p.carried()
 }
 
-// Tag returns the struct tag of the shadow. A placed file carries nothing in
-// the body when the caller uploads it, since the bytes travel in a part named
-// by the same key — so the shadow is omitted whenever it is empty, however
-// required the parameter is. Writing it out would put a second value under
-// that key, which the receiver reads as the file identifier the upload was
-// sent instead of.
+// Tag returns the struct tag of the shadow. A placed file carries nothing
+// in the body when the caller uploads it, since the bytes travel in a part
+// named by the same key — so the shadow is omitted whenever it is empty,
+// however required the parameter is. Writing it out would put a second value
+// under that key, which the receiver reads as the file identifier the upload
+// was sent instead of.
 func (p Placed) Tag() string {
 	if p.file() {
 		return NewOptionalTag(p.inner.Key).Value()
@@ -128,8 +131,8 @@ func (p Placed) Template() string {
 }
 
 // Attached represents a field of an object that reaches a file. An object sits
-// inside a value of the request and owns no key of it, so its file travels in a
-// part under a generated key and leaves behind a reference to that key.
+// inside a value of the request and owns no key of it, so its file travels in
+// a part under a generated key and leaves behind a reference to that key.
 type Attached struct {
 	filed
 }
@@ -149,9 +152,9 @@ func (Attached) Fail() string {
 	return "return nil, err"
 }
 
-// Shadow returns the Go type standing in for the declared one. Attaching a file
-// always yields a reference, so only an optional field needs a pointer to tell
-// an unset one from a reference to nothing.
+// Shadow returns the Go type standing in for the declared one. Attaching a
+// file always yields a reference, so only an optional field needs a pointer to
+// tell an unset one from a reference to nothing.
 func (a Attached) Shadow() string {
 	if !a.file() {
 		return a.carried()

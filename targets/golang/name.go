@@ -1,13 +1,16 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package golang
 
 import (
 	"strings"
 
-	"github.com/andreychh/tgen/model"
 	"github.com/iancoleman/strcase"
+
+	"github.com/andreychh/tgen/model"
 )
 
 //nolint:gochecknoglobals // immutable lookup table, not mutable global state

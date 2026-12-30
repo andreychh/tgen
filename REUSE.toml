@@ -2,12 +2,7 @@
 version = 1
 
 [[annotations]]
-path = [
-    "**/*.json",
-    "**/.gitignore",
-    "**/go.sum",
-    "**/uv.lock",
-]
+path = ["**/*.json", "**/go.sum", "**/uv.lock"]
 SPDX-FileCopyrightText = "2026 Andrey Chernykh"
 SPDX-License-Identifier = "MIT"
 

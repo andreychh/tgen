@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package parsed
 
@@ -8,10 +10,10 @@ import (
 	prosetree "github.com/andreychh/tgen/model/prose"
 )
 
-// Definition is the decoded record of anything the page names, whatever its
-// kind: its reference, name, kind, position, and description. What a
-// definition owns — the fields of an object, the parameters of a method, the
-// variants of a union — forms tables of its own.
+// Definition is the decoded record of anything the page names, whatever
+// its kind: its reference, name, kind, position, and description. What a
+// definition owns — the fields of an object, the parameters of a method,
+// the variants of a union — forms tables of its own.
 type Definition struct {
 	Ref         model.Reference
 	Name        model.Name

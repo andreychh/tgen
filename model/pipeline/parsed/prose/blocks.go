@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package prose
 
@@ -35,9 +37,9 @@ func (b Blocks) All() ([]prose.Block, error) {
 }
 
 // blocks decodes a single node into the blocks it contributes. A paragraph and
-// a list contribute one block each; a blockquote contributes its own blocks; a
-// blog-image div contributes nothing. It returns an error for any tag the flat
-// model cannot hold.
+// a list contribute one block each; a blockquote contributes its own blocks;
+// a blog-image div contributes nothing. It returns an error for any tag the
+// flat model cannot hold.
 func (b Blocks) blocks(node Node) ([]prose.Block, error) {
 	switch node.Tag() {
 	case TagP:

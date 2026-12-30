@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package flattened
 
@@ -11,8 +13,8 @@ import (
 	"github.com/andreychh/tgen/model/typeform"
 )
 
-// Method is what a method has of its own, with the type it returns reduced to a
-// flat one.
+// Method is what a method has of its own, with the type it returns reduced to
+// a flat one.
 type Method struct {
 	Ref  model.Reference
 	Type typeform.Type

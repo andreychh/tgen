@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package corrected
 
@@ -26,9 +28,9 @@ const (
 	uploadRef = model.Reference("upload")
 )
 
-// InputFile is a [Rule] that introduces the InputFile union — a file to
-// send, either by file ID or by uploading — in place of the documented
-// InputFile object, and redirects every field that could carry one to it.
+// InputFile is a [Rule] that introduces the InputFile union — a file to send,
+// either by file ID or by uploading — in place of the documented InputFile
+// object, and redirects every field that could carry one to it.
 type InputFile struct{}
 
 // Apply implements [Rule]. It fails when fileid already names something else
@@ -137,15 +139,14 @@ func (r InputFile) variants(base parsed.Variants) (parsed.Variants, error) {
 // InputFile object, whose place the InputFile union takes.
 type inputFileFilter struct{}
 
-// Apply implements [pipeline.Filter]. It reports whether definition belongs in
-// the filtered result: false when ref is inputfile.
-func (inputFileFilter) Apply(ref model.Reference, definition Definition) bool {
+// Apply implements [pipeline.Filter]. It excludes the definition named by
+// [InputFileRef].
+func (inputFileFilter) Apply(ref model.Reference, _ Definition) bool {
 	return ref != InputFileRef
 }
 
 // inputFileMapping is a [pipeline.Mapping] that redirects a field that could
-// carry an InputFile to InputFile; every other field rides through
-// unchanged.
+// carry an InputFile to InputFile; every other field rides through unchanged.
 type inputFileMapping struct{}
 
 // Apply implements [pipeline.Mapping]. It never fails.
@@ -162,8 +163,8 @@ func (m inputFileMapping) Apply(field typed.Field) (typed.Field, error) {
 	}, nil
 }
 
-// matches reports whether field is typed as InputFile alone, as InputFile or
-// String, or as a bare String field whose description links to the
+// matches reports whether field is typed as InputFile alone, as InputFile
+// or String, or as a bare String field whose description links to the
 // sending-files guide.
 func (m inputFileMapping) matches(field typed.Field) bool {
 	return field.Type.Equals(typeexpr.NewNamed(InputFileRef)) ||

@@ -1,5 +1,8 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
+
 package api_test
 
 import (
@@ -9,10 +12,10 @@ import (
 	"stand/api"
 )
 
-// RespondingConnection implements [api.Connection] by decoding a fixed document
-// into the response of every call, which is what HTTPConnection does with the
-// result it unwrapped from the envelope. It sends nothing and asks nothing of
-// the payload.
+// RespondingConnection implements [api.Connection] by decoding a fixed
+// document into the response of every call, which is what HTTPConnection does
+// with the result it unwrapped from the envelope. It sends nothing and asks
+// nothing of the payload.
 type RespondingConnection struct {
 	data string
 }
@@ -35,7 +38,8 @@ type FailingConnection struct {
 	err error
 }
 
-// NewFailingConnection creates a FailingConnection failing every call with err.
+// NewFailingConnection creates a FailingConnection failing every call with
+// err.
 func NewFailingConnection(err error) FailingConnection {
 	return FailingConnection{err: err}
 }

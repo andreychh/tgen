@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package unified
 
@@ -12,10 +14,10 @@ import (
 	"github.com/andreychh/tgen/model/prose"
 )
 
-// Field is a field of an object or a parameter of a method, reduced to a single
-// shape: its key, its position among its owner's other fields, the verbatim
-// prose of its type, whether it is optional, and its description with the
-// optional marker removed.
+// Field is a field of an object or a parameter of a method, reduced to
+// a single shape: its key, its position among its owner's other fields,
+// the verbatim prose of its type, whether it is optional, and its description
+// with the optional marker removed.
 type Field struct {
 	Key         model.Key
 	Position    model.Position
@@ -24,10 +26,10 @@ type Field struct {
 	Description prose.Phrase
 }
 
-// FieldMapping maps a parsed object field into a unified field. An object field
-// carries its optionality as an italic "Optional" prefix in its description,
-// which the mapping lifts out and strips along with the ". " separator that
-// follows it.
+// FieldMapping maps a parsed object field into a unified field. An object
+// field carries its optionality as an italic "Optional" prefix in its
+// description, which the mapping lifts out and strips along with the ".
+// " separator that follows it.
 type FieldMapping struct{}
 
 // NewFieldMapping constructs a FieldMapping.
@@ -51,11 +53,12 @@ func (m FieldMapping) Apply(field parsed.Field) (Field, error) {
 	}, nil
 }
 
-// resolveDescription splits a field's description into its optionality and
-// normalized prose. A description that does not open with the italic "Optional"
-// marker belongs to a required field and rides through unchanged. One that does
-// is optional: the marker and the ". " separator that follows it are removed.
-// It fails when the marker is present but the ". " separator is not.
+// resolveDescription splits a field's description into its optionality
+// and normalized prose. A description that does not open with the italic
+// "Optional" marker belongs to a required field and rides through unchanged.
+// One that does is optional: the marker and the ". " separator that follows it
+// are removed. It fails when the marker is present but the ". " separator is
+// not.
 func (m FieldMapping) resolveDescription(
 	description prose.Phrase,
 ) (prose.Phrase, bool, error) {
@@ -79,9 +82,9 @@ func (m FieldMapping) resolveDescription(
 	return prose.NewPhrase(rest...), true, nil
 }
 
-// ParamMapping maps a parsed method parameter into a unified field. A parameter
-// carries its optionality in a dedicated Required column rather than a
-// description prefix, so its description needs no normalization.
+// ParamMapping maps a parsed method parameter into a unified field.
+// A parameter carries its optionality in a dedicated Required column rather
+// than a description prefix, so its description needs no normalization.
 type ParamMapping struct{}
 
 // NewParamMapping constructs a ParamMapping.
@@ -105,8 +108,8 @@ func (m ParamMapping) Apply(param parsed.Param) (Field, error) {
 	}, nil
 }
 
-// resolveRequired reads a parameter's Required column, yielding true when it
-// holds "Optional" and false when it holds "Yes". It fails on any other
+// resolveRequired reads a parameter's Required column, yielding true when
+// it holds "Optional" and false when it holds "Yes". It fails on any other
 // content.
 func (m ParamMapping) resolveRequired(required prose.Phrase) (bool, error) {
 	inlines := required.Inlines()

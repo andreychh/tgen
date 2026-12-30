@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package python
 
@@ -20,8 +22,8 @@ func NewMethod(m ir.Method) Method {
 	return Method{inner: m}
 }
 
-// Doc returns the docstring of the declaration, closed by a link to the section
-// the method was read from where the page gave it one.
+// Doc returns the docstring of the declaration, closed by a link to the
+// section the method was read from where the page gave it one.
 func (m Method) Doc() string {
 	doc := NewDefinitionDoc(m.inner.Ref, m.inner.Description, m.inner.Introduced)
 	return NewClassDocstring(doc.Passage()).Value()
@@ -60,9 +62,9 @@ func (m Method) Return() Return {
 	return NewResult(m.inner.Result).Return()
 }
 
-// Payload returns the request slot of the method: nothing to send when it takes
-// no parameter, a multipart body when a parameter reaches a file, and the dumped
-// model otherwise.
+// Payload returns the request slot of the method: nothing to send when it
+// takes no parameter, a multipart body when a parameter reaches a file,
+// and the dumped model otherwise.
 func (m Method) Payload() Payload {
 	if len(m.inner.Params) == 0 {
 		return NewEmpty()

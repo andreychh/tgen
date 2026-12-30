@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package types
 
@@ -22,9 +24,9 @@ func NewReturnType(description prose.Passage) ReturnType {
 	return ReturnType{description: description}
 }
 
-// Value returns the type expression decoded from the return clause in the first
-// paragraph of the description. It fails when the description has no first
-// paragraph or no rule recognizes the return clause.
+// Value returns the type expression decoded from the return clause in the
+// first paragraph of the description. It fails when the description has no
+// first paragraph or no rule recognizes the return clause.
 func (r ReturnType) Value() (typeexpr.Expression, error) {
 	blocks := r.description.Blocks()
 	if len(blocks) == 0 {
@@ -42,8 +44,8 @@ func (r ReturnType) Value() (typeexpr.Expression, error) {
 }
 
 // rules assembles the return-clause alternatives in priority order: the
-// specific array and union forms before the plain named and primitive forms, so
-// a clause like "Array of Update" is not first claimed by a plain named or
+// specific array and union forms before the plain named and primitive forms,
+// so a clause like "Array of Update" is not first claimed by a plain named or
 // primitive rule.
 func (r ReturnType) rules() grammar.Choice[typeexpr.Expression] {
 	return grammar.NewChoice(

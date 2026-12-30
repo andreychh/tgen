@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package parsed
 
@@ -16,8 +18,8 @@ import (
 // union).
 var typeNamePattern = regexp.MustCompile(`^[A-Z][A-Za-z0-9]*$`)
 
-// TypeName is the title cell of a type's <h4> header, naming an object or union
-// in PascalCase.
+// TypeName is the title cell of a type's <h4> header, naming an object or
+// union in PascalCase.
 type TypeName struct {
 	h4 *goquery.Selection
 }

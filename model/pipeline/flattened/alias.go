@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package flattened
 
@@ -17,8 +19,8 @@ type Alias struct {
 	Type typeform.Type
 }
 
-// AliasMapping maps a corrected alias into a flattened one by reducing its type
-// expression to a flat type.
+// AliasMapping maps a corrected alias into a flattened one by reducing its
+// type expression to a flat type.
 type AliasMapping struct{}
 
 // NewAliasMapping constructs an AliasMapping.

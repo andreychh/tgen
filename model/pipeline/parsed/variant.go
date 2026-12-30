@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package parsed
 
@@ -35,8 +37,8 @@ func NewVariantItem(at int, li *goquery.Selection) VariantItem {
 	return VariantItem{at: at, li: li}
 }
 
-// Record returns the variant decoded from the item: the reference it points to
-// and its position. It fails when the item has no link or the reference is
+// Record returns the variant decoded from the item: the reference it points
+// to and its position. It fails when the item has no link or the reference is
 // malformed.
 func (i VariantItem) Record() (Variant, error) {
 	href, found := i.li.Find("a").Attr("href")

@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package parsed
 
@@ -17,8 +19,8 @@ import (
 // refPattern matches a reference once its leading '#' is stripped.
 var refPattern = regexp.MustCompile(`^[a-z0-9]+$`)
 
-// Reference is the anchor of a section's <h4> header, addressing the section on
-// the page.
+// Reference is the anchor of a section's <h4> header, addressing the section
+// on the page.
 type Reference struct {
 	h4 *goquery.Selection
 }

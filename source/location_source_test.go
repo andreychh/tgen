@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package source_test
 
@@ -12,9 +14,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/andreychh/tgen/source"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/andreychh/tgen/source"
 )
 
 func TestLocationSource_Open_HTTP(t *testing.T) {
@@ -30,7 +33,7 @@ func TestLocationSource_Open_HTTP(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			server := httptest.NewServer(http.HandlerFunc(
-				func(w http.ResponseWriter, r *http.Request) {
+				func(w http.ResponseWriter, _ *http.Request) {
 					_, _ = w.Write([]byte(tt.content))
 				},
 			))

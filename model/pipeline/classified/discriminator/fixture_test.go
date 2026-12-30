@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package discriminator_test
 
@@ -9,7 +11,8 @@ import (
 	"github.com/andreychh/tgen/model/prose"
 )
 
-// plain builds the unemphasized run a field description writes its sentence in.
+// plain builds the unemphasized run a field description writes its sentence
+// in.
 func plain(content string) prose.Text {
 	return prose.NewText(content, prose.StylePlain)
 }

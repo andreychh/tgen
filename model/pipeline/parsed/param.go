@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package parsed
 
@@ -40,8 +42,8 @@ func NewParamRow(at int, tr *goquery.Selection) ParamRow {
 }
 
 // Record returns the parameter decoded from the row: its key, its position,
-// and the prose of its type, requiredness, and description. It fails when the
-// key, type, requiredness, or description is malformed, and when the row
+// and the prose of its type, requiredness, and description. It fails when
+// the key, type, requiredness, or description is malformed, and when the row
 // describes the parameter with nothing.
 func (r ParamRow) Record() (Param, error) {
 	key, err := NewKey(r.cell(0)).Value()
@@ -117,8 +119,8 @@ func NewParamRows(doc *goquery.Document) ParamRows {
 }
 
 // Table returns the parameters table, one record per parameter row, keyed by
-// owning method and parameter key. It fails when any reference or parameter row
-// is malformed.
+// owning method and parameter key. It fails when any reference or parameter
+// row is malformed.
 func (r ParamRows) Table() (pipeline.MapTable[model.FieldKey, Param], error) {
 	out := pipeline.NewMapTable[model.FieldKey, Param]()
 	for _, h4 := range r.doc.Find("h4").EachIter() {

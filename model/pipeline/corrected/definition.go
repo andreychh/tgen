@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package corrected
 
@@ -10,11 +12,12 @@ import (
 )
 
 // Definition is the record of anything a target renders, marked with where it
-// came from: a heading of the documentation page, or a rule of this stage. Its
-// reference, name, kind, position, and description carry over from the parsed
-// stage. Introduced reports the latter, and only the former stands at a section
-// a reference addresses: tgen chooses the reference of what it introduces, and
-// a heading of that same name, where one stands, describes something else.
+// came from: a heading of the documentation page, or a rule of this stage.
+// Its reference, name, kind, position, and description carry over from the
+// parsed stage. Introduced reports the latter, and only the former stands
+// at a section a reference addresses: tgen chooses the reference of what it
+// introduces, and a heading of that same name, where one stands, describes
+// something else.
 type Definition struct {
 	Ref         model.Reference
 	Name        model.Name

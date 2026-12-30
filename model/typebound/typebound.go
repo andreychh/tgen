@@ -1,8 +1,10 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
-// Package typebound models a field type as a resolved atom repeated over a
-// number of dimensions. It is the last of tgen's three type languages: a
+// Package typebound models a field type as a resolved atom repeated over
+// a number of dimensions. It is the last of tgen's three type languages: a
 // typeform atom addresses a definition by reference, a typebound atom carries
 // what that reference named, so a consumer renders a type without consulting a
 // table. Nothing rewrites a definition after a type is bound to one, which is

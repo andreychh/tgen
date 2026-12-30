@@ -1,21 +1,22 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package ir
 
 import (
 	"fmt"
 
-	"github.com/andreychh/tgen/model/typebound"
-
 	"github.com/andreychh/tgen/model"
 	"github.com/andreychh/tgen/model/pipeline/separated"
+	"github.com/andreychh/tgen/model/typebound"
 	"github.com/andreychh/tgen/model/typeform"
 )
 
-// Resolution is the join of a flat type with the tables naming its atom: it
-// replaces the reference the atom addresses with the definition it names, and
-// an alias with the type it stands for.
+// Resolution is the join of a flat type with the tables naming its atom:
+// it replaces the reference the atom addresses with the definition it names,
+// and an alias with the type it stands for.
 type Resolution struct {
 	db  separated.Specification
 	typ typeform.Type

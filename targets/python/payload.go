@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package python
 
@@ -47,9 +49,9 @@ func (JSON) Template() string {
 
 func (JSON) isPayload() {}
 
-// Form represents the request of a method reaching a file. A file cannot travel
-// inside JSON, so every file the parameters reach is collected into a part of
-// its own and the body is rewritten to point at those parts.
+// Form represents the request of a method reaching a file. A file cannot
+// travel inside JSON, so every file the parameters reach is collected into a
+// part of its own and the body is rewritten to point at those parts.
 type Form struct {
 	files []Placed
 }

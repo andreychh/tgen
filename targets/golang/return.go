@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package golang
 
@@ -9,8 +11,8 @@ import (
 	ir "github.com/andreychh/tgen/model/ir/v2"
 )
 
-// Return represents the response slot of a generated method: the result list of
-// its Call, the statement that propagates a failure out of Call, and the
+// Return represents the response slot of a generated method: the result list
+// of its Call, the statement that propagates a failure out of Call, and the
 // template that renders the response body.
 //
 //sumtype:decl
@@ -51,7 +53,8 @@ func (Command) Template() string {
 
 func (Command) isReturn() {}
 
-// typed represents the response type shared by every [Return] that carries one.
+// typed represents the response type shared by every [Return] that carries
+// one.
 type typed struct {
 	typ Type
 }
@@ -112,8 +115,8 @@ func (Dispatched) Template() string {
 
 func (Dispatched) isReturn() {}
 
-// DispatchedArray represents a return handed to the unmarshaller of a union one
-// element at a time.
+// DispatchedArray represents a return handed to the unmarshaller of a union
+// one element at a time.
 type DispatchedArray struct {
 	typed
 }

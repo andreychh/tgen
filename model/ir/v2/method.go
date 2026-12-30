@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package ir
 
@@ -16,8 +18,9 @@ import (
 // takes and the result it returns. Name is the name the endpoint is called by,
 // which is also the name a target derives its identifier from. Files narrows
 // Params to those reaching a file, and is empty for a method sending none.
-// Introduced reports that tgen introduced the method rather than reading it
-// from the documentation page, which leaves it no section a target can address.
+// Introduced reports that tgen introduced the method rather than reading
+// it from the documentation page, which leaves it no section a target can
+// address.
 type Method struct {
 	Ref         model.Reference
 	Name        model.Name
@@ -43,8 +46,8 @@ func NewReturned(db separated.Specification, inner result.Result) Returned {
 	return Returned{db: db, inner: inner}
 }
 
-// Value returns the result with its carried type bound. It fails when that type
-// names no definition.
+// Value returns the result with its carried type bound. It fails when that
+// type names no definition.
 func (r Returned) Value() (Result, error) {
 	switch inner := r.inner.(type) {
 	case result.Confirmation:

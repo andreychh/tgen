@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package types_test
 
@@ -9,8 +11,8 @@ import (
 	"github.com/andreychh/tgen/model/prose"
 )
 
-// plain builds the unemphasized run of text a type cell writes its keywords and
-// built-in type words in.
+// plain builds the unemphasized run of text a type cell writes its keywords
+// and built-in type words in.
 func plain(content string) prose.Text {
 	return prose.NewText(content, prose.StylePlain)
 }

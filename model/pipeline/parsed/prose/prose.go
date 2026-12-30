@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 // Package prose decodes the documentation source of an entity section into the
 // flat prose model: a passage of blocks for a section body, a phrase of runs
@@ -27,8 +29,8 @@ func NewPassage(sel *goquery.Selection) Passage {
 }
 
 // Value decodes the nodes into a prose passage. It returns an error when the
-// source carries markup the flat model cannot hold: nested inline emphasis, a
-// multi-run link, a non-emoji image, or an unexpected tag.
+// source carries markup the flat model cannot hold: nested inline emphasis,
+// a multi-run link, a non-emoji image, or an unexpected tag.
 func (p Passage) Value() (prose.Passage, error) {
 	blocks, err := NewBlocks(p.nodes).All()
 	if err != nil {
@@ -49,8 +51,8 @@ func NewPhrase(sel *goquery.Selection) Phrase {
 }
 
 // Value decodes the nodes into a prose phrase. It returns an error when the
-// source carries markup the flat model cannot hold: nested inline emphasis, a
-// multi-run link, a non-emoji image, or unexpected markup.
+// source carries markup the flat model cannot hold: nested inline emphasis,
+// a multi-run link, a non-emoji image, or unexpected markup.
 func (p Phrase) Value() (prose.Phrase, error) {
 	inlines, err := NewInlines(p.nodes).All()
 	if err != nil {

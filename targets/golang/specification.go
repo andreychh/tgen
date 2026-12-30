@@ -1,8 +1,10 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
-// Package golang renders the records of the pipeline's exit as Go source: it
-// spells every type the way Go spells it and picks, for each method, the
+// Package golang renders the records of the pipeline's exit as Go source:
+// it spells every type the way Go spells it and picks, for each method, the
 // template that assembles its request and the one that decodes its response.
 package golang
 
@@ -14,8 +16,8 @@ import (
 )
 
 // Specification represents the Go view of the specification: the declarations
-// each generated file is rendered from, and the release those declarations were
-// read from. What a run decides rather than the documentation belongs to
+// each generated file is rendered from, and the release those declarations
+// were read from. What a run decides rather than the documentation belongs to
 // [Generation].
 type Specification struct {
 	inner ir.Specification
@@ -32,9 +34,9 @@ func (s Specification) Release() Release {
 	return NewRelease(s.inner.Release())
 }
 
-// Definitions returns the declarations the generated package holds, ordered by
-// the position the source of each record gave it. It fails when a record cannot
-// be read as the declaration it is rendered as.
+// Definitions returns the declarations the generated package holds, ordered
+// by the position the source of each record gave it. It fails when a record
+// cannot be read as the declaration it is rendered as.
 func (s Specification) Definitions() ([]Declaration, error) {
 	records, err := s.inner.Definitions()
 	if err != nil {

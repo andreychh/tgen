@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package typebound
 
@@ -8,10 +10,10 @@ import (
 	"github.com/andreychh/tgen/model/primitive"
 )
 
-// Atom represents what a type ultimately holds, with whatever it names already
-// resolved. What a typeform atom leaves to a reference — the name of a
-// definition and the shape a target must render it as — the variants carry
-// themselves. The concrete variants are [Object], [Union], [Alias] and
+// Atom represents what a type ultimately holds, with whatever it names
+// already resolved. What a typeform atom leaves to a reference — the name
+// of a definition and the shape a target must render it as — the variants
+// carry themselves. The concrete variants are [Object], [Union], [Alias] and
 // [Primitive].
 //
 //sumtype:decl

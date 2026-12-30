@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package types
 
@@ -48,8 +50,8 @@ func (ReturnsRule) Match(inlines []prose.Inline) (typeexpr.Expression, bool) {
 	return nil, false
 }
 
-// ReturnedRule is a [Rule] that recognizes "<type> is returned", where the type
-// is either a link to a documented type or an italic primitive word.
+// ReturnedRule is a [Rule] that recognizes "<type> is returned", where the
+// type is either a link to a documented type or an italic primitive word.
 type ReturnedRule struct{}
 
 // NewReturnedRule constructs a ReturnedRule.

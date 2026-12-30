@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package output
 
@@ -24,10 +26,10 @@ func NewFileset(a Artifacts) Fileset {
 }
 
 // Emit writes every artifact to path once all of them have rendered, creating
-// path and any missing parents. If an artifact fails to render, Emit returns an
-// error and leaves the file system untouched. It also returns an error if a
-// directory or a file cannot be written; files written before that failure stay
-// in place.
+// path and any missing parents. If an artifact fails to render, Emit returns
+// an error and leaves the file system untouched. It also returns an error if
+// a directory or a file cannot be written; files written before that failure
+// stay in place.
 func (f Fileset) Emit(path string) error {
 	batch, err := f.render()
 	if err != nil {
@@ -36,9 +38,9 @@ func (f Fileset) Emit(path string) error {
 	return batch.write(path)
 }
 
-// render returns every artifact rendered, without touching the file system. It
-// returns an error for the first artifact in name order whose view fails, so
-// the error is the same on every run.
+// render returns every artifact rendered, without touching the file system.
+// It returns an error for the first artifact in name order whose view fails,
+// so the error is the same on every run.
 func (f Fileset) render() (batch, error) {
 	result := make(batch, len(f.artifacts))
 	for _, name := range slices.Sorted(maps.Keys(f.artifacts)) {
@@ -52,8 +54,8 @@ func (f Fileset) render() (batch, error) {
 	return result, nil
 }
 
-// batch represents the rendered content of a complete set of artifacts, keyed
-// by file name.
+// batch represents the rendered content of a complete set of artifacts,
+// keyed by file name.
 type batch map[string][]byte
 
 // write stores every file under path in name order, creating path and any

@@ -1,6 +1,10 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
+// Package parsed reads Telegram Bot API documentation into tables of
+// definitions, fields, parameters and variants.
 package parsed
 
 import (
@@ -28,9 +32,9 @@ type Fields = pipeline.Table[model.FieldKey, Field]
 // owner's parameters.
 type Params = pipeline.Table[model.FieldKey, Param]
 
-// Variants represents the table of union variants, keyed by owner reference and
-// variant reference. Positions are zero-based, unique and gapless within one
-// union's variants.
+// Variants represents the table of union variants, keyed by owner reference
+// and variant reference. Positions are zero-based, unique and gapless within
+// one union's variants.
 type Variants = pipeline.Table[model.VariantKey, Variant]
 
 // Specification is the initial database: tables transcribed straight from the
@@ -88,8 +92,8 @@ func (p Page) Specification() (Specification, error) {
 }
 
 // definitions returns the object, method, and union sections gathered into one
-// key space. It fails when any section is malformed or when two of them share a
-// reference, since a reference names at most one definition.
+// key space. It fails when any section is malformed or when two of them share
+// a reference, since a reference names at most one definition.
 func (p Page) definitions() (Definitions, error) {
 	objects, err := NewObjectSections(p.doc).Table()
 	if err != nil {

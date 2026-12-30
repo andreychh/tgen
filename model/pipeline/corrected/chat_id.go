@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package corrected
 
@@ -26,8 +28,8 @@ const (
 // it.
 type ChatID struct{}
 
-// Apply implements [Rule]. It fails when chatid, id, or username already
-// names something else in spec.
+// Apply implements [Rule]. It fails when chatid, id, or username already names
+// something else in spec.
 func (r ChatID) Apply(spec Specification) (Specification, error) {
 	definitions, err := r.definitions(spec.Definitions)
 	if err != nil {
@@ -56,8 +58,8 @@ func (r ChatID) Apply(spec Specification) (Specification, error) {
 	}, nil
 }
 
-// definitions returns base holding what ChatID names too: the union itself and
-// the two primitive aliases its variants stand for, neither of which the
+// definitions returns base holding what ChatID names too: the union itself
+// and the two primitive aliases its variants stand for, neither of which the
 // documentation names. It fails when any of the three references is taken.
 func (r ChatID) definitions(base Definitions) (Definitions, error) {
 	out := NewDefinitionTable(base)
@@ -108,8 +110,8 @@ func (r ChatID) aliases() Aliases {
 	return out
 }
 
-// variants returns base listing ChatID's two variants, id and username. It
-// fails when the union already lists either.
+// variants returns base listing ChatID's two variants, id and username.
+// It fails when the union already lists either.
 func (r ChatID) variants(base parsed.Variants) (parsed.Variants, error) {
 	out := NewVariantTable(base, chatIDRef)
 	err := out.Insert(

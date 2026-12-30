@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package parsed
 
@@ -10,6 +12,7 @@ import (
 // Kind is the category of documentation section a Heading announces.
 type Kind int
 
+// Heading kinds classify the sections of the documentation page.
 const (
 	// KindUnknown marks a heading whose title matches no known category.
 	KindUnknown Kind = iota
@@ -18,8 +21,8 @@ const (
 	KindUnion
 )
 
-// Heading is the <h4> header of a documentation section. It tells which kind of
-// section the header announces.
+// Heading is the <h4> header of a documentation section. It tells which kind
+// of section the header announces.
 type Heading struct {
 	h4 *goquery.Selection
 }
@@ -44,8 +47,8 @@ func (h Heading) Kind() Kind {
 	return KindUnknown
 }
 
-// hasList reports whether the section body holds a list, the source signal that
-// a type enumerates variants and is therefore a union rather than a plain
+// hasList reports whether the section body holds a list, the source signal
+// that a type enumerates variants and is therefore a union rather than a plain
 // object.
 func (h Heading) hasList() bool {
 	return h.h4.NextUntil("h3, h4, hr").Filter("ul").Length() > 0

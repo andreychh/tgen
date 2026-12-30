@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package meta
 
@@ -23,8 +25,8 @@ func (r Release) Version() string {
 	return value
 }
 
-// Builder returns the name of the tool that produced the binary, or "unknown" if
-// unavailable.
+// Builder returns the name of the tool that produced the binary, or "unknown"
+// if unavailable.
 func (r Release) Builder() string {
 	value, ok := r.source.Get(KeyBuilder)
 	if !ok {

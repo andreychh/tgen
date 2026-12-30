@@ -11,14 +11,17 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
-      packages: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           fetch-depth: 0
       - uses: jdx/mise-action@6be3c7ed4c21d4f76b208d351d95aac273ebb76d  # v5.2.4
         with:
-          version: v2026.10.21
-      - run: goreleaser release --clean
+          version: v2026.12.16
+      - run: mise run release:check-tag "$GITHUB_REF_NAME"
+      - run: goreleaser release --config .config/goreleaser.yml --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: go list -m "$(go list -m)@${GITHUB_REF_NAME}"
+        env:
+          GOPROXY: https://proxy.golang.org

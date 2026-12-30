@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package python
 
@@ -18,8 +20,8 @@ func NewObject(o ir.Object) Object {
 	return Object{inner: o}
 }
 
-// Doc returns the docstring of the declaration, closed by a link to the section
-// the object was read from where the page gave it one.
+// Doc returns the docstring of the declaration, closed by a link to the
+// section the object was read from where the page gave it one.
 func (o Object) Doc() string {
 	doc := NewDefinitionDoc(o.inner.Ref, o.inner.Description, o.inner.Introduced)
 	return NewClassDocstring(doc.Passage()).Value()
@@ -59,15 +61,15 @@ func (o Object) Rewrites() bool {
 	return o.inner.Rewrites
 }
 
-// Direction returns which way the object travels, which is what decides whether
-// the key a field is aliased by is the name a response is read by.
+// Direction returns which way the object travels, which is what decides
+// whether the key a field is aliased by is the name a response is read by.
 func (o Object) Direction() Direction {
 	return NewDirection(o.inner.Direction)
 }
 
-// Aliased reports whether any field of the object is read from a key its name
-// stopped spelling. Such a class reads that key and nothing else, which holds
-// only while the object travels inbound alone — hence the assertion the
+// Aliased reports whether any field of the object is read from a key its
+// name stopped spelling. Such a class reads that key and nothing else, which
+// holds only while the object travels inbound alone — hence the assertion the
 // template pins on it.
 func (o Object) Aliased() bool {
 	for _, field := range o.Fields() {

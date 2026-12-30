@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package golang
 
@@ -114,7 +116,8 @@ func builtin(kind primitive.Kind) string {
 	}
 }
 
-// literal returns the Go expression the zero value of a built-in is written as.
+// literal returns the Go expression the zero value of a built-in is written
+// as.
 func literal(kind primitive.Kind) string {
 	switch kind {
 	case primitive.Integer, primitive.Float:

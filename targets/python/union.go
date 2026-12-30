@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package python
 
@@ -10,14 +12,14 @@ import (
 	"github.com/andreychh/tgen/pkg/slices"
 )
 
-// Union represents the Python declaration of a union nothing tells the variants
-// of apart: the alternatives it stands for, and nothing besides.
+// Union represents the Python declaration of a union nothing tells the
+// variants of apart: the alternatives it stands for, and nothing besides.
 //
 // The Go target declares an interface here and leaves the decoder to a block
-// written by hand, because which variant a payload holds is written nowhere the
-// specification can be read from. Python needs no such block: pydantic is handed
-// the alternatives and tells them apart by the shape of what arrives, so what
-// the specification does say is the whole declaration.
+// written by hand, because which variant a payload holds is written nowhere
+// the specification can be read from. Python needs no such block: pydantic is
+// handed the alternatives and tells them apart by the shape of what arrives,
+// so what the specification does say is the whole declaration.
 type Union struct {
 	inner ir.Union
 }
@@ -27,8 +29,8 @@ func NewUnion(u ir.Union) Union {
 	return Union{inner: u}
 }
 
-// Doc returns the docstring of the declaration, closed by a link to the section
-// the union was read from where the page gave it one.
+// Doc returns the docstring of the declaration, closed by a link to the
+// section the union was read from where the page gave it one.
 func (u Union) Doc() string {
 	doc := NewDefinitionDoc(u.inner.Ref, u.inner.Description, u.inner.Introduced)
 	return NewStatementDocstring(doc.Passage()).Value()
@@ -55,9 +57,9 @@ func (u Union) Variants() []string {
 	return slices.NewMapped(u.inner.Variants, variantName)
 }
 
-// DiscriminatedUnion represents the Python declaration of a union one key tells
-// every variant of apart: the alternatives it stands for and the key telling
-// them apart.
+// DiscriminatedUnion represents the Python declaration of a union one key
+// tells every variant of apart: the alternatives it stands for and the key
+// telling them apart.
 //
 // The values that key holds are not written here, unlike in the Go target,
 // whose decoder switches on them. Each variant declares its own value as the
@@ -73,8 +75,8 @@ func NewDiscriminatedUnion(u ir.DiscriminatedUnion) DiscriminatedUnion {
 	return DiscriminatedUnion{inner: u}
 }
 
-// Doc returns the docstring of the declaration, closed by a link to the section
-// the union was read from where the page gave it one.
+// Doc returns the docstring of the declaration, closed by a link to the
+// section the union was read from where the page gave it one.
 func (u DiscriminatedUnion) Doc() string {
 	doc := NewDefinitionDoc(u.inner.Ref, u.inner.Description, u.inner.Introduced)
 	return NewStatementDocstring(doc.Passage()).Value()

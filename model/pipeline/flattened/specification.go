@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 // Package flattened reduces every type the pipeline carries to an atom and the
 // number of dimensions over which that atom repeats, a form that cannot hold a
@@ -26,9 +28,9 @@ type Methods = pipeline.Table[model.Reference, Method]
 // Aliases is the table of what each alias has of its own, keyed by reference.
 type Aliases = pipeline.Table[model.Reference, Alias]
 
-// Specification is the database after every type is reduced to a flat one. The
-// definition, discriminator, and variant tables and the release ride through
-// from the corrected stage unchanged.
+// Specification is the database after every type is reduced to a flat one.
+// The definition, discriminator, and variant tables and the release ride
+// through from the corrected stage unchanged.
 type Specification struct {
 	Definitions    corrected.Definitions
 	Methods        Methods

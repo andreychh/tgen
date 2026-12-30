@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package types
 
@@ -17,9 +19,9 @@ import (
 //	element    := term (("," | "and") term)*
 //
 // The documentation writes two separators and they bind differently. An "or"
-// joins whole terms, so "Array of A or B" is a union of an array and B; a comma
-// list closed by "and" joins the members of an array's element union, so "Array
-// of A, B and C" is an array of a union.
+// joins whole terms, so "Array of A or B" is a union of an array and B;
+// a comma list closed by "and" joins the members of an array's element union,
+// so "Array of A, B and C" is an array of a union.
 type Parser struct {
 	tokens []Token
 }
@@ -104,8 +106,9 @@ func (p Parser) term(cursor *Cursor[Token]) (typeexpr.Expression, error) {
 	return nil, errors.New("unknown type token")
 }
 
-// at reports whether the next token in cursor equals sep, without consuming it.
-// Every separator token is an empty struct, so equality compares the variant.
+// at reports whether the next token in cursor equals sep, without consuming
+// it. Every separator token is an empty struct, so equality compares the
+// variant.
 func (p Parser) at(cursor *Cursor[Token], sep Token) bool {
 	token, ok := cursor.Peek()
 	return ok && token == sep

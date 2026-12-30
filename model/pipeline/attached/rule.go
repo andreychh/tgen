@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package attached
 
@@ -11,17 +13,17 @@ import (
 )
 
 // Rule reports which definitions one relation of the specification adds to
-// those already known to carry a file. A rule only reads the set it is given —
-// the table that owns the set decides what to do with the answer — and may name
-// a definition the set already holds.
+// those already known to carry a file. A rule only reads the set it is given
+// — the table that owns the set decides what to do with the answer — and may
+// name a definition the set already holds.
 type Rule interface {
 	// Apply returns the definitions that carry a file because a definition in
 	// files does.
 	Apply(files Files) []model.Reference
 }
 
-// FieldRule is the [Rule] of ownership: a definition carries a file when a
-// field it owns is typed as something that does. Dimensionality does not
+// FieldRule is the [Rule] of ownership: a definition carries a file when
+// a field it owns is typed as something that does. Dimensionality does not
 // matter, since an array of carriers carries too.
 type FieldRule struct {
 	fields flattened.Fields
@@ -48,9 +50,9 @@ func (r FieldRule) Apply(files Files) []model.Reference {
 	return out
 }
 
-// VariantRule is the [Rule] of alternation: a union carries a file when one of
-// the definitions it is told apart into does. A union owns no field, so this is
-// the only way a file reaches it.
+// VariantRule is the [Rule] of alternation: a union carries a file when one
+// of the definitions it is told apart into does. A union owns no field,
+// so this is the only way a file reaches it.
 type VariantRule struct {
 	variants parsed.Variants
 }

@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package resolved
 
@@ -20,8 +22,8 @@ type Method struct {
 	Type typeexpr.Expression
 }
 
-// MethodMapping maps a method definition into what the method has of its own by
-// decoding the return type out of its description prose.
+// MethodMapping maps a method definition into what the method has of its own
+// by decoding the return type out of its description prose.
 type MethodMapping struct{}
 
 // NewMethodMapping constructs a MethodMapping.

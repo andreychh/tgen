@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package corrected
 
@@ -21,8 +23,8 @@ const (
 )
 
 // InputMediaGroup is a [Rule] that introduces the InputMediaGroup union — a
-// media element in a media group — and redirects every field typed as an
-// array of their union to an array of it.
+// media element in a media group — and redirects every field typed as an array
+// of their union to an array of it.
 type InputMediaGroup struct{}
 
 // Apply implements [Rule]. It fails when inputmediagroup already names

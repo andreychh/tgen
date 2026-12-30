@@ -1,20 +1,22 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package golang
 
 import "github.com/andreychh/tgen/model"
 
 // Direction is which way a declaration travels, read as what has to be written
-// for it. A declaration travelling one way needs the half of the codec that way
-// calls for and no more, since nothing encodes a value no request ever carries
-// and nothing decodes one no response ever carries.
+// for it. A declaration travelling one way needs the half of the codec that
+// way calls for and no more, since nothing encodes a value no request ever
+// carries and nothing decodes one no response ever carries.
 //
-// Two kinds of question are asked of it and their answers must not be confused.
-// [Direction.Sent] and [Direction.Received] report what a declaration is capable
-// of, and one travelling both ways answers yes to each. [Direction.Outbound],
-// [Direction.Inbound] and [Direction.Bidirectional] name the exact direction,
-// and every declaration answers yes to one of the three.
+// Two kinds of question are asked of it and their answers must not be
+// confused. [Direction.Sent] and [Direction.Received] report what a
+// declaration is capable of, and one travelling both ways answers yes to each.
+// [Direction.Outbound], [Direction.Inbound] and [Direction.Bidirectional] name
+// the exact direction, and every declaration answers yes to one of the three.
 type Direction struct {
 	inner model.Direction
 }

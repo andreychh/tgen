@@ -1,7 +1,9 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
-package parsed
+package parsed //nolint:dupl // Keep each section's parsing rules together.
 
 import (
 	"fmt"
@@ -28,8 +30,8 @@ func NewMethodSection(at int, h4 *goquery.Selection) MethodSection {
 
 // Record returns the method decoded from the section as a definition of method
 // kind: its reference, name, position, and description. The return type stays
-// inside the description prose for a later pass to interpret. It fails when the
-// reference, name, or description is malformed.
+// inside the description prose for a later pass to interpret. It fails when
+// the reference, name, or description is malformed.
 func (s MethodSection) Record() (Definition, error) {
 	ref, err := NewReference(s.h4).Value()
 	if err != nil {

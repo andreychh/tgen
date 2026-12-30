@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package golang
 
@@ -8,8 +10,8 @@ import (
 )
 
 // Generation is one run that writes a Go package: the specification the files
-// are rendered from, the package they declare, and the tgen that wrote them. It
-// is the root every template renders against, and reaches the specification
+// are rendered from, the package they declare, and the tgen that wrote them.
+// It is the root every template renders against, and reaches the specification
 // through Spec.
 type Generation struct {
 	spec     Specification

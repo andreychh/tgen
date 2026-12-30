@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package prose
 
@@ -67,7 +69,8 @@ func (i Item) Inlines() []Inline {
 	return i.inlines
 }
 
-// Equals reports whether other holds the same inline content in the same order.
+// Equals reports whether other holds the same inline content in the same
+// order.
 func (i Item) Equals(other Item) bool {
 	return slices.EqualFunc(i.inlines, other.inlines, Inline.Equals)
 }

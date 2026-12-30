@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package corrected
 
@@ -22,8 +24,8 @@ const (
 )
 
 // MaybeMessage is a [Rule] that introduces the MaybeMessage union — a method
-// return value that is either an edited Message or True for inline
-// messages — and redirects every method returning their union to it.
+// return value that is either an edited Message or True for inline messages —
+// and redirects every method returning their union to it.
 type MaybeMessage struct{}
 
 // Apply implements [Rule]. It fails when maybemessage or true already names
@@ -111,9 +113,9 @@ func (r MaybeMessage) variants(base parsed.Variants) (parsed.Variants, error) {
 	return out, nil
 }
 
-// maybeMessageMapping is a [pipeline.Mapping] that redirects a method returning
-// the Message-or-True union to MaybeMessage; every other method rides through
-// unchanged.
+// maybeMessageMapping is a [pipeline.Mapping] that redirects a method
+// returning the Message-or-True union to MaybeMessage; every other method
+// rides through unchanged.
 type maybeMessageMapping struct{}
 
 // Apply implements [pipeline.Mapping]. It never fails.

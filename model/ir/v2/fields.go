@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package ir
 
@@ -29,8 +31,8 @@ func NewFields(db separated.Specification, owner model.Reference) Fields {
 	return Fields{db: db, owner: owner}
 }
 
-// Value returns the fields of the owner, the required ones before the optional.
-// It fails when a field's type names no definition.
+// Value returns the fields of the owner, the required ones before the
+// optional. It fails when a field's type names no definition.
 func (f Fields) Value() ([]Field, error) {
 	records := f.records()
 	out := make([]Field, 0, len(records))

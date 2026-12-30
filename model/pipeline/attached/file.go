@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package attached
 
@@ -27,9 +29,10 @@ func NewFileTable(seed model.Reference, rules ...Rule) FileTable {
 	return FileTable{seed: seed, rules: rules}
 }
 
-// Table returns every definition that can carry a file, keyed by reference. The
-// spread repeats until a round marks nothing new, so a definition holding its
-// own kind — a rich block nesting rich blocks — settles instead of circling.
+// Table returns every definition that can carry a file, keyed by reference.
+// The spread repeats until a round marks nothing new, so a definition holding
+// its own kind — a rich block nesting rich blocks — settles instead of
+// circling.
 func (t FileTable) Table() Files {
 	out := pipeline.NewMapTable[model.Reference, File]()
 	out.Insert(t.seed, File{Ref: t.seed, Kind: model.FileKindFile})

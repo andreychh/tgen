@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Andrey Chernykh
-// SPDX-License-Identifier: MIT
+/*
+SPDX-FileCopyrightText: 2026 Andrey Chernykh
+SPDX-License-Identifier: MIT
+*/
 
 package ir
 
@@ -33,9 +35,9 @@ type DiscriminatedObject struct {
 
 func (DiscriminatedObject) isDefinition() {}
 
-// Discriminator is the field an object is told apart by and the fixed value it
-// holds there. The pipeline moves that field out of the field table, so this
-// value is the only place it survives.
+// Discriminator is the field an object is told apart by and the fixed value
+// it holds there. The pipeline moves that field out of the field table,
+// so this value is the only place it survives.
 type Discriminator struct {
 	Key   model.Key
 	Value model.DiscriminatorValue
