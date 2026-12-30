@@ -120,6 +120,20 @@ func TestForwardMessageMethod_Call(t *testing.T) {
 			},
 		},
 		{
+			name: "reads a TON address together with its displayed text",
+			data: message(`"rich_message":{"blocks":[{"type":"paragraph","text":{"type":"ton_address","text":"кошелёк","address":"EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c"}}]}`),
+			check: func(t *testing.T, message api.Message, err error) {
+				t.Helper()
+				require.NoError(t, err)
+				assert.Equal(
+					t,
+					api.RichTextTonAddress{Text: api.RichTextPlain("кошелёк"), Address: "EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c"},
+					paragraph(t, message),
+					"a TON address must retain both the address and the text shown to the reader",
+				)
+			},
+		},
+		{
 			name: "reads a sequence back whatever shapes its elements are",
 			data: message(`"rich_message":{"blocks":[{"type":"paragraph","text":["начало, ",{"type":"italic","text":"курсив"}]}]}`),
 			check: func(t *testing.T, message api.Message, err error) {

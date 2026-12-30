@@ -221,7 +221,7 @@ func unmarshal{{.Name}}(data []byte) ({{.Name}}, error) {
 */}}
 {{- define "manual_richtext"}}{{/*gotype: github.com/andreychh/tgen/targets/golang.Union*/}}
 {{- assert .Direction.Bidirectional "RichText no longer travels both ways"}}
-{{- assert (eq (len .Variants) 28) "RichText no longer stands for 28 variants"}}
+{{- assert (eq (len .Variants) 29) "RichText no longer stands for 29 variants"}}
 {{- template "union" .}}
 
 func unmarshal{{.Name}}(data []byte) ({{.Name}}, error) {
@@ -356,6 +356,12 @@ func unmarshal{{.Name}}(data []byte) ({{.Name}}, error) {
 		return variant, nil
 	case "bank_card_number":
 		var variant RichTextBankCardNumber
+		if err := json.Unmarshal(data, &variant); err != nil {
+			return nil, err
+		}
+		return variant, nil
+	case "ton_address":
+		var variant RichTextTonAddress
 		if err := json.Unmarshal(data, &variant); err != nil {
 			return nil, err
 		}
